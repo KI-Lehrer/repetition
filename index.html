@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathe 5. Klasse - Interaktives Repetitions-Dossier</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-sidebar: #0f172a;
+      --bg-card: #ffffff;
+      --bg-input: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-sidebar: #cbd5e1;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --warning: #ea580c;
+      --warning-light: #ffedd5;
+      --error: #dc2626;
+      --error-light: #fee2e2;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* --- THEMES --- */
+    .theme-dark {
+      --bg-primary: #0f172a;
+      --bg-sidebar: #020617;
+      --bg-card: #1e293b;
+      --bg-input: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-sidebar: #94a3b8;
+      --accent: #3b82f6;
+      --accent-light: #1e3a8a;
+      --border-color: #334155;
+    }
+
+    .theme-space {
+      --bg-primary: #0b0f19;
+      --bg-sidebar: #05070f;
+      --bg-card: #161b2c;
+      --bg-input: #232a40;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-sidebar: #a0aec0;
+      --accent: #8b5cf6;
+      --accent-light: #4c1d95;
+      --border-color: #2a314b;
+    }
+
+    .theme-school {
+      --bg-primary: #f4e8c1;
+      --bg-sidebar: #1e2522;
+      --bg-card: #ffffff;
+      --bg-input: #fcfcfc;
+      --text-primary: #1e2522;
+      --text-secondary: #48544d;
+      --text-sidebar: #e8edea;
+      --accent: #16a085;
+      --accent-light: #d1f2eb;
+      --border-color: #dcd7be;
+    }
+
+    /* --- RESET & LAYOUT --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: var(--transition);
+    }
+
+    /* --- SIDEBAR --- */
+    .sidebar {
+      width: 300px;
+      background-color: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .sidebar-header p {
+      font-size: 13px;
+      color: var(--text-sidebar);
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+      list-style: none;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      color: var(--text-sidebar);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      margin-bottom: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .nav-link span.badge {
+      margin-left: auto;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 11px;
+    }
+
+    .sidebar-footer {
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+    }
+
+    .progress-container-overall {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-bar-overall {
+      width: 100%;
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill-overall {
+      height: 100%;
+      background-color: var(--accent);
+      width: 0;
+      transition: width 0.5s ease;
+    }
+
+    /* --- MAIN CONTAINER --- */
+    .main-content {
+      margin-left: 300px;
+      flex: 1;
+      padding: 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      max-width: 1200px;
+    }
+
+    /* --- TOP BAR --- */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--bg-card);
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .control-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .control-btn:hover {
+      background-color: var(--bg-input);
+      border-color: var(--text-secondary);
+    }
+
+    .theme-select {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* --- CARDS & BLOCKS --- */
+    .card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .db-card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .db-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .db-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .db-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .db-card .badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* --- DIAGNOSTICS & RECOMMENDATIONS --- */
+    .diag-box {
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      background-color: var(--bg-primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .diag-meister { border-left-color: var(--success); }
+    .diag-luecken { border-left-color: var(--error); }
+    .diag-uebung { border-left-color: var(--warning); }
+
+    /* --- TABS --- */
+    .tab-group {
+      display: flex;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    /* --- THEORY & MERKKASTEN --- */
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .theory-block {
+      margin-bottom: 24px;
+    }
+
+    .theory-block h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .theory-block p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .merkkasten {
+      background-color: var(--warning-light);
+      border-left: 6px solid var(--warning);
+      padding: 20px 24px;
+      border-radius: var(--radius-sm);
+      margin: 24px 0;
+      display: flex;
+      gap: 16px;
+    }
+
+    .merkkasten-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .merkkasten-content h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--warning);
+      margin-bottom: 6px;
+    }
+
+    .merkkasten-content p {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .merkkasten-content ul {
+      margin-top: 8px;
+      margin-left: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* --- WIDGETS --- */
+    .interactive-widget {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* --- QUIZ CONTAINER & CARDS --- */
+    .quiz-progress-dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .progress-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+      border: 1px solid var(--text-secondary);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .progress-dot:hover {
+      background-color: var(--text-secondary);
+    }
+    .progress-dot.active {
+      transform: scale(1.3);
+      background-color: var(--accent);
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .progress-dot.correct {
+      background-color: var(--success) !important;
+      border-color: var(--success) !important;
+    }
+    .progress-dot.incorrect {
+      background-color: var(--error) !important;
+      border-color: var(--error) !important;
+    }
+
+    .quiz-card {
+      background-color: var(--bg-primary);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 250px;
+      justify-content: space-between;
+    }
+
+    .quiz-question-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .question {
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .input-field {
+      width: 100%;
+      max-width: 350px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .mc-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-card);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 14px;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .mc-option:hover {
+      background-color: var(--bg-input);
+      border-color: var(--accent);
+    }
+
+    .mc-option input[type="radio"] {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+    }
+
+    .quiz-controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .feedback-message {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .feedback-correct {
+      background-color: var(--success-light);
+      border-left: 4px solid var(--success);
+      color: var(--success);
+    }
+
+    .feedback-incorrect {
+      background-color: var(--error-light);
+      border-left: 4px solid var(--error);
+      color: var(--error);
+    }
+
+    .hint-box {
+      margin-top: 12px;
+      background-color: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      color: var(--text-primary);
+      padding: 12px;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+      line-height: 1.4;
+      display: none;
+    }
+
+    /* --- ADMIN PANEL --- */
+    .admin-panel {
+      margin-top: 40px;
+      border-top: 3px double var(--border-color);
+      padding-top: 32px;
+    }
+    
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .admin-table th, .admin-table td {
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      text-align: left;
+    }
+
+    .admin-table th {
+      background-color: var(--bg-input);
+      font-weight: 700;
+    }
+
+    .report-textarea {
+      width: 100%;
+      height: 150px;
+      font-family: monospace;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      resize: vertical;
+      margin-top: 12px;
+    }
+
+    /* --- CANVAS FOR CONFETTI --- */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    /* --- MOBILE STYLING & UTILITIES --- */
+    .mobile-header {
+      display: none;
+      background-color: var(--bg-sidebar);
+      color: #ffffff;
+      padding: 16px;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 110;
+    }
+
+    .menu-toggle-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 95;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* --- SPECIFIC WIDGET DESIGNS --- */
+    .fraction-slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .slider-row input {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+
+    .place-value-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .place-value-table th, .place-value-table td {
+      border: 1px solid var(--border-color);
+      padding: 10px;
+    }
+    .place-value-table th {
+      background-color: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .pv-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .pv-btn:hover {
+      background-color: var(--bg-input);
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(9, 30px);
+      grid-template-rows: repeat(9, 30px);
+      gap: 1px;
+      background-color: var(--border-color);
+      border: 2px solid var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .grid-cell {
+      background-color: var(--bg-card);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 10px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .grid-cell.active-coord {
+      background-color: var(--accent-light);
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .grid-cell.selected-dot {
+      background-color: var(--accent);
+      border-radius: 50%;
+      transform: scale(0.8);
+    }
+
+    .table-ratio {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 400px;
+      margin: 12px 0;
+    }
+    .table-ratio th, .table-ratio td {
+      border: 1.5px solid var(--border-color);
+      padding: 10px;
+      text-align: center;
+    }
+    .table-ratio th {
+      background-color: var(--bg-input);
+    }
+
+    .angle-dial {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      position: relative;
+      background-color: var(--bg-card);
+      cursor: grab;
+      margin-bottom: 12px;
+    }
+    .angle-needle {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      width: 4px;
+      height: 45%;
+      background-color: var(--text-primary);
+      transform-origin: bottom center;
+      transform: rotate(0deg);
+    }
+    .angle-needle-fixed {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      width: 4px;
+      height: 45%;
+      background-color: var(--accent);
+      transform-origin: bottom center;
+      transform: rotate(90deg);
+    }
+
+    .balance-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 40px;
+      width: 100%;
+      max-width: 500px;
+      margin-bottom: 12px;
+    }
+    .balance-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      padding: 16px;
+      background-color: var(--bg-card);
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-sm);
+      min-height: 120px;
+      justify-content: flex-end;
+    }
+    .balance-beam {
+      width: 100%;
+      height: 8px;
+      background-color: var(--text-primary);
+      border-radius: 4px;
+      position: relative;
+    }
+    .balance-fulcrum {
+      width: 30px;
+      height: 30px;
+      background-color: var(--accent);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      margin-top: -2px;
+    }
+    .balance-item {
+      padding: 6px 12px;
+      background-color: var(--accent-light);
+      color: var(--accent);
+      font-weight: bold;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .symmetry-grid {
+      display: grid;
+      grid-template-columns: repeat(11, 26px);
+      grid-template-rows: repeat(11, 26px);
+      gap: 1px;
+      background-color: var(--border-color);
+      border: 2px solid var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .sym-cell {
+      background-color: var(--bg-card);
+      cursor: pointer;
+    }
+    .sym-cell.mirror-line {
+      background-color: var(--error);
+      cursor: default;
+    }
+    .sym-cell.shaded {
+      background-color: var(--accent);
+    }
+
+    .bar-chart-container {
+      display: flex;
+      height: 180px;
+      width: 100%;
+      max-width: 400px;
+      align-items: flex-end;
+      gap: 20px;
+      padding: 10px;
+      border-bottom: 2px solid var(--text-primary);
+      border-left: 2px solid var(--text-primary);
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .chart-bar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .chart-bar {
+      width: 100%;
+      background-color: var(--accent);
+      border-radius: 4px 4px 0 0;
+      transition: height 0.3s ease;
+      cursor: pointer;
+    }
+    .chart-bar:hover {
+      filter: brightness(1.1);
+    }
+    .average-line {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-top: 2px dashed var(--error);
+      pointer-events: none;
+      transition: bottom 0.3s ease;
+    }
+
+    /* --- RESPONSIVE ADJUSTMENTS --- */
+    @media (max-width: 1024px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+      .mobile-header {
+        display: flex;
+      }
+    }
+
+    /* --- PRINT CONTAINER --- */
+    .print-only {
+      display: none;
+    }
+
+    /* --- PRINT STYLES --- */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        display: block !important;
+      }
+      
+      /* Hide standard UI */
+      .sidebar, .sidebar-overlay, .top-bar, .mobile-header,
+      .main-content, #confetti-canvas {
+        display: none !important;
+      }
+
+      /* Show only print content */
+      .print-only {
+        display: block !important;
+        padding: 40px;
+      }
+
+      .print-title {
+        font-size: 26pt;
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 4px solid #000000;
+        padding-bottom: 10px;
+      }
+
+      .print-section {
+        page-break-before: always;
+        break-before: always;
+      }
+      .print-section:first-of-type {
+        page-break-before: avoid;
+        break-before: avoid;
+      }
+
+      .print-section h2 {
+        font-size: 18pt;
+        margin-bottom: 12px;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 4px;
+      }
+
+      .print-theory {
+        font-size: 11pt;
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+
+      .print-merkkasten {
+        border: 2px solid #000000;
+        padding: 16px;
+        margin-bottom: 24px;
+        background-color: #f9f9f9;
+        font-size: 10.5pt;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .print-exercises-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .print-exercise-item {
+        font-size: 11pt;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .print-line {
+        border-bottom: 1px solid #000000;
+        width: 150px;
+        display: inline-block;
+        margin-left: 8px;
+        height: 16px;
+      }
+
+      .print-mc-option {
+        margin-left: 20px;
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+      }
+      .print-checkbox {
+        width: 12px;
+        height: 12px;
+        border: 1px solid #000000;
+        display: inline-block;
+        margin-right: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="menu-toggle-btn" onclick="toggleSidebar()">☰</button>
+    <h1>Mathe 5. Klasse</h1>
+    <div style="width: 24px;"></div>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>Mathematik 5. Klasse</h1>
+      <p>Repetitions-Dossier</p>
+    </div>
+    <ul class="nav-links">
+      <li>
+        <a href="#" class="nav-link active" id="btn-dashboard" onclick="showSection('dashboard')">
+          <span>📊 Dashboard & Lernstand</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_1" onclick="showSection('t5_1')">
+          <span>🍕 5.1 Brüche & Anteile</span>
+          <span class="badge" id="badge-t5_1">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_2" onclick="showSection('t5_2')">
+          <span>📍 5.2 Raster & Koordinaten</span>
+          <span class="badge" id="badge-t5_2">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_3" onclick="showSection('t5_3')">
+          <span>🔢 5.3 Dezimalzahlen</span>
+          <span class="badge" id="badge-t5_3">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_4" onclick="showSection('t5_4')">
+          <span>📋 5.4 Wertetabellen</span>
+          <span class="badge" id="badge-t5_4">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_5" onclick="showSection('t5_5')">
+          <span>⚡ 5.5 Flexibel rechnen</span>
+          <span class="badge" id="badge-t5_5">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_6" onclick="showSection('t5_6')">
+          <span>📐 5.6 Formen & Winkel</span>
+          <span class="badge" id="badge-t5_6">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_7" onclick="showSection('t5_7')">
+          <span>⚖️ 5.7 Rechnen mit Grössen</span>
+          <span class="badge" id="badge-t5_7">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_8" onclick="showSection('t5_8')">
+          <span>🔄 5.8 Runden & Ordnen</span>
+          <span class="badge" id="badge-t5_8">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_9" onclick="showSection('t5_9')">
+          <span>🧩 5.9 Dezimalzahlen & Terme</span>
+          <span class="badge" id="badge-t5_9">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_10" onclick="showSection('t5_10')">
+          <span>📦 5.10 Körper & Symmetrie</span>
+          <span class="badge" id="badge-t5_10">0/15</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" id="btn-t5_11" onclick="showSection('t5_11')">
+          <span>📈 5.11 Mittelwert & Schätzen</span>
+          <span class="badge" id="badge-t5_11">0/15</span>
+        </a>
+      </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+      <div class="progress-container-overall">
+        <div style="display:flex; justify-content:space-between; margin-bottom: 2px;">
+          <span>Gesamterfolg</span>
+          <span id="stars-total-text">⭐ 0/165</span>
+        </div>
+        <div class="progress-bar-overall">
+          <div class="progress-fill-overall" id="overall-progress-bar"></div>
+        </div>
+        <span id="overall-progress-text" style="font-size: 11px; opacity:0.8;">0 von 165 gelöst</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+    
+    <!-- Top Control Bar -->
+    <div class="top-bar">
+      <div class="controls-group">
+        <select class="theme-select" id="theme-select" onchange="changeTheme(this.value)">
+          <option value="light">☀️ Hell-Modus</option>
+          <option value="dark">🌙 Dunkel-Modus</option>
+          <option value="space">🌌 Weltraum-Modus</option>
+          <option value="school">✏️ Schulzimmer</option>
+        </select>
+        <button class="control-btn" id="audio-btn" onclick="toggleAudio()">
+          🔊 Ton an
+        </button>
+      </div>
+      <div class="controls-group">
+        <button class="control-btn" onclick="window.print()">
+          🖨️ Drucken / PDF
+        </button>
+        <button class="control-btn" style="border-color: var(--error); color: var(--error);" onclick="resetData()">
+          🗑️ Zurücksetzen
+        </button>
+      </div>
+    </div>
+
+    <!-- ----------------------------------------- -->
+    <!-- SECTION: DASHBOARD                        -->
+    <!-- ----------------------------------------- -->
+    <section class="topic-section card" id="sect-dashboard">
+      <h2 class="section-title">Dein Dashboard & Lernstand</h2>
+      <p class="section-desc">Hier siehst du, wie viel vom gesamten Schulstoff du bereits kannst und wo noch weiteres Lernen empfohlen wird.</p>
+      
+      <!-- Kid Name Input -->
+      <div style="margin-bottom: 24px; display: flex; gap: 12px; align-items: center;">
+        <label style="font-weight: 700;">Dein Name:</label>
+        <input type="text" id="kid-name-input" class="input-field" placeholder="Gib deinen Namen ein..." style="max-width: 250px;" oninput="updateName(this.value)">
+      </div>
+
+      <!-- Live Diagnostics -->
+      <div class="card" style="background-color: var(--accent-light); border-color: var(--accent); margin-bottom: 32px;">
+        <h3 style="color: var(--accent); margin-bottom: 12px; display:flex; align-items:center; gap:8px;">
+          🔍 Dein Lern-Diagnosebericht <span id="kid-name-display"></span>
+        </h3>
+        <div id="diagnostic-recommendations">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Topics Grid -->
+      <div class="dashboard-grid" id="dashboard-topics-grid">
+        <!-- Topic cards dynamically loaded -->
+      </div>
+    </section>
+
+    <!-- Template for dynamic math topics -->
+    <!-- Content sections (5.1 - 5.11) -->
+    <!-- 5.1 -->
+    <section class="topic-section card hidden" id="sect-t5_1">
+      <h2 class="section-title">5.1 Brüche, Bruchmodelle, Anteile</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_1', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_1', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      
+      <div id="tab-t5_1-theory">
+        <div class="theory-block">
+          <h3>Was ist ein Bruch?</h3>
+          <p>Ein Bruch beschreibt Teile eines Ganzen. Der <strong>Nenner</strong> unten nennt die Grösse der Teile, der <strong>Zähler</strong> oben zählt die Anzahl der Teile.</p>
+          <div class="interactive-widget">
+            <h4>Interaktives Modell: Bruchkreis</h4>
+            <svg id="fraction-svg" width="120" height="120" viewBox="0 0 100 100" style="transform: rotate(-90deg);"></svg>
+            <div style="font-size: 18px; font-weight: bold; margin-top:8px;" id="fraction-display-text">3 / 8</div>
+            <div class="fraction-slider-group">
+              <div class="slider-row">
+                <label>Nenner (Teile):</label>
+                <input type="range" id="frac-den" min="2" max="12" value="8" oninput="updateFractionWidget()">
+                <span id="den-val">8</span>
+              </div>
+              <div class="slider-row">
+                <label>Zähler (farbig):</label>
+                <input type="range" id="frac-num" min="0" max="8" value="3" oninput="updateFractionWidget()">
+                <span id="num-val">3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Achtung:</strong> Je grösser der Nenner (Zahl unten), desto kleiner sind die Teile! 1/8 ist kleiner als 1/4. Verwechsle niemals Zähler und Nenner!</p>
+          </div>
+        </div>
+      </div>
+      
+      <div id="tab-t5_1-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_1"></div>
+        <div class="quiz-card" id="card-t5_1">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.2 -->
+    <section class="topic-section card hidden" id="sect-t5_2">
+      <h2 class="section-title">5.2 Raster und Koordinaten, Linien</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_2', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_2', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_2-theory">
+        <div class="theory-block">
+          <h3>Orientierung im Raster</h3>
+          <p>Ein Punkt wird als P(x, y) aufgeschrieben. x bestimmt die waagerechte Position, y die senkrechte.</p>
+          <div class="interactive-widget">
+            <h4>Interaktives Raster</h4>
+            <div class="grid-container" id="coordinate-grid"></div>
+            <div style="font-size: 14px; font-weight: bold;" id="coord-display-text">Klicke auf einen Punkt</div>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Merke:</strong> Zuerst gehen (x), dann klettern (y)! Linien sind <em>parallel</em> (gleicher Abstand, kreuzen nie) oder <em>senkrecht</em> (90° Winkel).</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_2-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_2"></div>
+        <div class="quiz-card" id="card-t5_2"></div>
+      </div>
+    </section>
+
+    <!-- 5.3 -->
+    <section class="topic-section card hidden" id="sect-t5_3">
+      <h2 class="section-title">5.3 Dezimalzahlen, Stellenwert, Dezimalzahlen ordnen</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_3', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_3', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_3-theory">
+        <div class="theory-block">
+          <h3>Stellenwerttabelle</h3>
+          <p>Nach dem Komma folgen Zehntel (z), Hundertstel (h) und Tausendstel (t).</p>
+          <div class="interactive-widget">
+            <h4>Interaktive Stellenwerttafel</h4>
+            <table class="place-value-table">
+              <thead><tr><th>H</th><th>Z</th><th>E</th><th style="background:#f1f5f9;color:black;">,</th><th>z</th><th>h</th><th>t</th></tr></thead>
+              <tbody>
+                <tr><td id="pv-H">0</td><td id="pv-Z">0</td><td id="pv-E">3</td><td style="font-weight:bold;font-size:18px;">,</td><td id="pv-z">4</td><td id="pv-h">5</td><td id="pv-t">0</td></tr>
+                <tr>
+                  <td><button class="pv-btn" onclick="changePV('H', 1)">+</button><button class="pv-btn" onclick="changePV('H', -1)">-</button></td>
+                  <td><button class="pv-btn" onclick="changePV('Z', 1)">+</button><button class="pv-btn" onclick="changePV('Z', -1)">-</button></td>
+                  <td><button class="pv-btn" onclick="changePV('E', 1)">+</button><button class="pv-btn" onclick="changePV('E', -1)">-</button></td>
+                  <td></td>
+                  <td><button class="pv-btn" onclick="changePV('z', 1)">+</button><button class="pv-btn" onclick="changePV('z', -1)">-</button></td>
+                  <td><button class="pv-btn" onclick="changePV('h', 1)">+</button><button class="pv-btn" onclick="changePV('h', -1)">-</button></td>
+                  <td><button class="pv-btn" onclick="changePV('t', 1)">+</button><button class="pv-btn" onclick="changePV('t', -1)">-</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="font-size: 16px; font-weight: bold;">Wert: <span id="pv-result">3.45</span></div>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Achtung:</strong> 0.3 ist grösser als 0.29! Vergleiche immer zuerst die Zehntel. Nullen am Ende einer Dezimalzahl verändern ihren Wert nicht (0.5 = 0.50).</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_3-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_3"></div>
+        <div class="quiz-card" id="card-t5_3"></div>
+      </div>
+    </section>
+
+    <!-- 5.4 -->
+    <section class="topic-section card hidden" id="sect-t5_4">
+      <h2 class="section-title">5.4 Wertetabellen, Pro Portion, Proportional</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_4', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_4', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_4-theory">
+        <div class="theory-block">
+          <h3>Proportionalität</h3>
+          <p>Verdoppelt man die eine Menge, verdoppelt sich auch der Preis. Wir rechnen auf beiden Seiten immer denselben Schritt.</p>
+          <div class="interactive-widget">
+            <h4>Interaktives Proportional-Beispiel</h4>
+            <table class="table-ratio">
+              <thead><tr><th>Äpfel (Stück)</th><th>Preis (CHF)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1.50</td></tr>
+                <tr><td>2</td><td>3.00</td></tr>
+                <tr>
+                  <td><input type="number" id="prop-input-qty" value="4" style="width:60px; text-align:center;" oninput="updatePropWidget()"></td>
+                  <td><span id="prop-result-val">6.00</span> CHF</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Wichtig:</strong> Nur multiplizieren oder dividieren! Niemals Plus/Minus rechnen, um Verhältnisse zu vergrössern.</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_4-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_4"></div>
+        <div class="quiz-card" id="card-t5_4"></div>
+      </div>
+    </section>
+
+    <!-- 5.5 -->
+    <section class="topic-section card hidden" id="sect-t5_5">
+      <h2 class="section-title">5.5 Addieren und Subtrahieren, Multiplizieren und Dividieren</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_5', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_5', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_5-theory">
+        <div class="theory-block">
+          <h3>Schriftliche Verfahren</h3>
+          <p>Beim schriftlichen Addieren und Subtrahieren müssen Komma unter Komma stehen.</p>
+          <div class="interactive-widget">
+            <pre style="font-family: monospace; font-size:16px; background:#fff; padding:12px; border:1px solid var(--border-color);">
+   2 3 . 4 5
++    4 . 8 0
+------------
+   2 8 . 2 5
+            </pre>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Tipp:</strong> Fülle freie Stellen hinter dem Komma mit Nullen auf (z.B. aus 4.8 wird 4.80), damit du dich beim Rechnen nicht verschreibst.</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_5-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_5"></div>
+        <div class="quiz-card" id="card-t5_5"></div>
+      </div>
+    </section>
+
+    <!-- 5.6 -->
+    <section class="topic-section card hidden" id="sect-t5_6">
+      <h2 class="section-title">5.6 Formen, Winkel</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_6', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_6', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_6-theory">
+        <div class="theory-block">
+          <h3>Winkelarten</h3>
+          <p>Winkel werden mit dem Geodreieck in Grad (°) gemessen.</p>
+          <div class="interactive-widget">
+            <div class="angle-dial" id="angle-dial-element">
+              <div class="angle-needle-fixed"></div>
+              <div class="angle-needle" id="angle-needle-element"></div>
+            </div>
+            <div style="font-weight:bold;"><span id="angle-degree-val">90</span>° (<span id="angle-type-name">Rechter Winkel</span>)</div>
+            <input type="range" id="angle-range-input" min="0" max="360" value="90" style="width:200px; accent-color:var(--accent);" oninput="updateAngleWidget()">
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Ablesehilfe:</strong> Bestimme vor dem Ablesen, ob der Winkel spitz (&lt; 90°) oder stumpf (&gt; 90°) ist, um die falsche Skala auf dem Geodreieck zu vermeiden!</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_6-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_6"></div>
+        <div class="quiz-card" id="card-t5_6"></div>
+      </div>
+    </section>
+
+    <!-- 5.7 -->
+    <section class="topic-section card hidden" id="sect-t5_7">
+      <h2 class="section-title">5.7 Schreibweisen von Grössen, Rechnen mit Grössen</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_7', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_7', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_7-theory">
+        <div class="theory-block">
+          <h3>Einheiten umrechnen</h3>
+          <p>Nutze die Umrechnungsfaktoren für Gewichte (1000), Längen (10, 100, 1000) und Hohlmasse (10).</p>
+          <div class="interactive-widget">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <input type="number" id="size-input-val" value="2.5" style="width:80px;" class="input-field" oninput="updateSizeWidget()">
+              <select id="size-input-unit" class="theme-select" onchange="updateSizeWidget()">
+                <option value="m">m</option><option value="cm">cm</option><option value="km">km</option><option value="kg">kg</option><option value="l">l</option>
+              </select>
+            </div>
+            <div id="size-result-text" style="font-size:14px; width:100%; max-width:300px; margin-top:12px;"></div>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Achtung:</strong> Die Längen-Schritte zwischen m, dm, cm, mm und die Hohlmasse l, dl, cl, ml haben die Umrechnungszahl <strong>10</strong>, nicht 1000!</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_7-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_7"></div>
+        <div class="quiz-card" id="card-t5_7"></div>
+      </div>
+    </section>
+
+    <!-- 5.8 -->
+    <section class="topic-section card hidden" id="sect-t5_8">
+      <h2 class="section-title">5.8 Brüche ordnen, Brüche und Rechnungen, Runden</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_8', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_8', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_8-theory">
+        <div class="theory-block">
+          <h3>Brüche vergleichen & Runden</h3>
+          <p>Abrunden bei 0-4, Aufrunden bei 5-9.</p>
+          <div class="interactive-widget">
+            <input type="range" id="round-slider" min="100" max="900" value="470" style="width:200px; accent-color:var(--accent);" oninput="updateRoundWidget()">
+            <div style="font-weight:bold; margin-top:10px;">Zahl: <span id="round-orig-val">4.7</span> | Zehntel-Rundung: <span id="round-res-val">4.7</span></div>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Tipp:</strong> Die Stelle <em>rechts</em> neben der Rundungsstelle bestimmt, ob ab- oder aufgerundet wird.</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_8-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_8"></div>
+        <div class="quiz-card" id="card-t5_8"></div>
+      </div>
+    </section>
+
+    <!-- 5.9 -->
+    <section class="topic-section card hidden" id="sect-t5_9">
+      <h2 class="section-title">5.9 Dezimalzahlen & Terme</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_9', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_9', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_9-theory">
+        <div class="theory-block">
+          <h3>Mal / Geteilt durch 10, 100, 1000</h3>
+          <p>Komma nach rechts verschieben bei Multiplikation, nach links bei Division.</p>
+          <div class="interactive-widget">
+            <div class="balance-container">
+              <div class="balance-side"><div style="display:flex; gap:4px;"><div class="balance-item">x</div><div class="balance-item">+ 4</div></div></div>
+              <div class="balance-side"><div class="balance-item">10</div></div>
+            </div>
+            <div class="balance-beam"></div><div class="balance-fulcrum"></div>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Regel:</strong> Fehlen Ziffern beim Verschieben des Kommas, müssen Nullen angehängt werden (3.5 • 100 = 350).</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_9-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_9"></div>
+        <div class="quiz-card" id="card-t5_9"></div>
+      </div>
+    </section>
+
+    <!-- 5.10 -->
+    <section class="topic-section card hidden" id="sect-t5_10">
+      <h2 class="section-title">5.10 Körper, Ansichten und Pläne, Symmetrie</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_10', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_10', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_10-theory">
+        <div class="theory-block">
+          <h3>Geometrische Körper & Achsensymmetrie</h3>
+          <div class="interactive-widget">
+            <h4>Interaktives Spiegelgitter</h4>
+            <div class="symmetry-grid" id="symmetry-grid-element"></div>
+            <button class="control-btn" onclick="resetSymmetryGrid()">Zurücksetzen</button>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Spiegelungs-Regel:</strong> Der Abstand zur roten Spiegelachse muss auf beiden Seiten genau übereinstimmen!</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_10-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_10"></div>
+        <div class="quiz-card" id="card-t5_10"></div>
+      </div>
+    </section>
+
+    <!-- 5.11 -->
+    <section class="topic-section card hidden" id="sect-t5_11">
+      <h2 class="section-title">5.11 Mittelwert, Sachaufgaben, Schätzen</h2>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('t5_11', 'theory')">📖 Theorie & Modell</button>
+        <button class="tab-btn" onclick="switchTab('t5_11', 'quiz')">🎯 Übungen starten</button>
+      </div>
+      <div id="tab-t5_11-theory">
+        <div class="theory-block">
+          <h3>Mittelwert berechnen</h3>
+          <p>Summe aller Werte geteilt durch die Anzahl der Werte.</p>
+          <div class="interactive-widget">
+            <div class="bar-chart-container">
+              <div class="average-line" id="avg-line-element"></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar" id="chart-bar-1" style="height:40%;" onclick="adjustBar(1)"></div><span>A</span></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar" id="chart-bar-2" style="height:60%;" onclick="adjustBar(2)"></div><span>B</span></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar" id="chart-bar-3" style="height:80%;" onclick="adjustBar(3)"></div><span>C</span></div>
+            </div>
+            <div style="font-weight:bold;">Mittelwert: <span id="val-avg">6</span></div>
+          </div>
+        </div>
+        <div class="merkkasten">
+          <div class="merkkasten-icon">⚠️</div>
+          <div class="merkkasten-content">
+            <h4>Zusammenfassung & Stolpersteine</h4>
+            <p><strong>Fehlerquelle:</strong> Vergiss nicht, am Ende durch die Anzahl der summierten Zahlen zu teilen!</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-t5_11-quiz" class="hidden">
+        <div class="quiz-progress-dots" id="dots-t5_11"></div>
+        <div class="quiz-card" id="card-t5_11"></div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------- -->
+    <!-- SECTION: TEACHER/ADMIN DIAGNOSTICS        -->
+    <!-- ----------------------------------------- -->
+    <section class="card admin-panel" id="sect-admin">
+      <h3 style="font-size:20px; font-weight:800; display:flex; align-items:center; gap:8px;">
+        🔑 Bereich für Lehrpersonen & Eltern (Lernkontrolle)
+      </h3>
+      <p style="font-size:14px; color:var(--text-secondary); margin-top:4px;">
+        Hier sehen Sie die genauen Fortschritte des Kindes, Fehleranalysen und können einen fertigen Bericht kopieren.
+      </p>
+
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Thema</th>
+            <th>Fortschritt</th>
+            <th>Erfolgsquote</th>
+            <th>Fehlversuche</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="admin-stats-tbody">
+          <!-- Dynamically populated -->
+        </tbody>
+      </table>
+
+      <div style="margin-top: 20px;">
+        <h4 style="font-size:14px; font-weight:700;">Bericht zum Kopieren (für Teams / E-Mail):</h4>
+        <textarea id="admin-report-text" class="report-textarea" readonly></textarea>
+        <button class="btn btn-primary" onclick="copyAdminReport()" style="margin-top:10px;">
+          📋 Bericht in Zwischenablage kopieren
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRINT ONLY HTML LAYOUT -->
+  <div class="print-only" id="print-workbook">
+    <div class="print-title">Mathe Repetitionsdossier (5. Klasse)</div>
+    <div style="margin-bottom:30px; font-size:12pt;">Name des Kindes: ___________________________ Datum: _________</div>
+    <div id="print-workbook-sections"></div>
+  </div>
+
+  <script>
+    /* --- 165 EXERCISE DATABASE --- */
+    const EXERCISES = {
+      t5_1: [
+        { id: "5_1_1", type: "text", question: "Ein Kreis ist in 4 gleiche Teile zerschnitten. 3 Teile sind rot. Welcher Bruch ist rot?", correct: "3/4", hint: "Zähler oben (rote Teile), Nenner unten (Teile insgesamt)." },
+        { id: "5_1_2", type: "number", question: "Berechne 1/4 von 20 Bonbons.", correct: "5", hint: "Teile 20 durch 4." },
+        { id: "5_1_3", type: "text", question: "Schreibe als Bruch: Zähler = 2, Nenner = 5.", correct: "2/5", hint: "Zähler steht oben, Nenner unten." },
+        { id: "5_1_4", type: "number", question: "Wie viel ist 1/3 von 30 Franken?", correct: "10", hint: "Teile den Betrag durch 3." },
+        { id: "5_1_5", type: "number", question: "Berechne 3/4 von 100 Metern.", correct: "75", hint: "Berechne zuerst 1/4 (100 : 4 = 25) und nimm das Ergebnis mal 3." },
+        { id: "5_1_6", type: "number", question: "Wie viele Viertel ergeben ein Ganzes?", correct: "4", hint: "Viertel bedeutet, das Ganze hat 4 Teile." },
+        { id: "5_1_7", type: "number", question: "Ein Drittel einer Klasse von 24 Kindern mag Sport. Wie viele Kinder sind das?", correct: "8", hint: "Teile 24 durch 3." },
+        { id: "5_1_8", type: "number", question: "Berechne 2/5 von 25 Murmeln.", correct: "10", hint: "Teile 25 durch 5 (= 5) und multipliziere mit 2." },
+        { id: "5_1_9", type: "mc", question: "Welcher Bruch ist grösser: 1/3 oder 1/4?", options: ["1/3", "1/4"], correct: "1/3", hint: "Je kleiner der Nenner, desto grösser das Stück." },
+        { id: "5_1_10", type: "text", question: "Welcher Anteil von 100 ist 25? Schreibe als gekürzten Bruch.", correct: "1/4", hint: "Überlege: Wie oft passt 25 in 100?" },
+        { id: "5_1_11", type: "number", question: "Ein Viertel einer Stunde hat wie viele Minuten?", correct: "15", hint: "Eine Stunde hat 60 Minuten. Rechne 60 : 4." },
+        { id: "5_1_12", type: "number", question: "Was ist der Nenner beim Bruch 5/6?", correct: "6", hint: "Der Nenner steht unten." },
+        { id: "5_1_13", type: "number", question: "Was ist der Zähler beim Bruch 7/9?", correct: "7", hint: "Der Zähler steht oben." },
+        { id: "5_1_14", type: "text", question: "Ein Kuchen wurde in 12 Stücke geschnitten. 7 Teile wurden gegessen. Welcher Bruch bleibt übrig?", correct: "5/12", hint: "Rechne 12 minus 7 für den Zähler." },
+        { id: "5_1_15", type: "number", question: "Berechne 1/10 von 500 Gramm.", correct: "50", hint: "Teile 500 durch 10." }
+      ],
+      t5_2: [
+        { id: "5_2_1", type: "text", question: "Ein Punkt A liegt bei x = 4 und y = 7. Wie lautet seine Koordinatenschreibweise?", correct: "(4, 7)", hint: "Schreibe (x, y) mit Komma." },
+        { id: "5_2_2", type: "text", question: "Gib die Koordinaten des Nullpunkts (Ursprung) an.", correct: "(0, 0)", hint: "Dort kreuzen sich die Achsen." },
+        { id: "5_2_3", type: "mc", question: "Zwei Linien kreuzen sich im 90-Grad-Winkel. Wie stehen sie zueinander?", options: ["senkrecht", "parallel", "schief"], correct: "senkrecht", hint: "Ein 90-Grad-Winkel ist ein rechter Winkel." },
+        { id: "5_2_4", type: "mc", question: "Zwei Linien schneiden sich nie. Wie nennt man sie?", options: ["parallel", "senkrecht", "gebogen"], correct: "parallel", hint: "Sie laufen wie Bahngleise nebeneinander." },
+        { id: "5_2_5", type: "text", question: "Verschiebe A(2, 4) um 3 Einheiten nach rechts. Neue Koordinaten?", correct: "(5, 4)", hint: "Rechne x + 3." },
+        { id: "5_2_6", type: "text", question: "Verschiebe B(6, 8) um 2 Einheiten nach unten. Neue Koordinaten?", correct: "(6, 6)", hint: "Rechne y - 2." },
+        { id: "5_2_7", type: "text", question: "Welche Achse liest man zuerst ab: x oder y?", correct: "x", hint: "Erst gehen (waagerecht), dann klettern (senkrecht)." },
+        { id: "5_2_8", type: "number", question: "Welchen Winkel bilden zwei senkrechte Geraden in Grad?", correct: "90", hint: "Es ist ein rechter Winkel." },
+        { id: "5_2_9", type: "mc", question: "Auf welcher Achse liegt der Punkt C(0, 5)?", options: ["x-Achse", "y-Achse", "Nullpunkt"], correct: "y-Achse", hint: "Da x gleich 0 ist, gehen wir nicht nach rechts, nur nach oben." },
+        { id: "5_2_10", type: "mc", question: "Auf welcher Achse liegt der Punkt D(8, 0)?", options: ["x-Achse", "y-Achse", "Nullpunkt"], correct: "x-Achse", hint: "Da y gleich 0 ist, klettern wir nicht hoch." },
+        { id: "5_2_11", type: "number", question: "Ein Rechteck hat die Ecken (1,1), (6,1), (6,3) und (1,3). Wie lang ist die waagerechte Seite?", correct: "5", hint: "Differenz der x-Werte: 6 - 1." },
+        { id: "5_2_12", type: "number", question: "Wie viele Koordinatenachsen hat ein flaches Raster?", correct: "2", hint: "Die Rechtsachse und die Hochachse." },
+        { id: "5_2_13", type: "mc", question: "Wie heisst die waagerechte Achse?", options: ["x-Achse", "y-Achse"], correct: "x-Achse", hint: "Sie verläuft von links nach rechts." },
+        { id: "5_2_14", type: "mc", question: "Wie heisst die senkrechte Achse?", options: ["x-Achse", "y-Achse"], correct: "y-Achse", hint: "Sie verläuft von unten nach oben." },
+        { id: "5_2_15", type: "text", question: "Verschiebe C(3, 5) um 2 Einheiten nach links und 1 hoch. Neue Koordinaten?", correct: "(1, 6)", hint: "Rechne x - 2 und y + 1." }
+      ],
+      t5_3: [
+        { id: "5_3_1", type: "text", question: "Schreibe als Dezimalzahl: 5 Einer, 3 Zehntel, 8 Hundertstel.", correct: "5.38", hint: "Stellen: E,zt" },
+        { id: "5_3_2", type: "mc", question: "Welche Stelle folgt direkt rechts vom Komma?", options: ["Einer", "Zehntel", "Hundertstel", "Tausendstel"], correct: "Zehntel", hint: "Das erste Zeichen nach dem Komma." },
+        { id: "5_3_3", type: "text", question: "Welche Zahl ist grösser: 0.3 oder 0.28?", correct: "0.3", hint: "Vergleiche die Zehntel: 3 Zehntel sind mehr als 2 Zehntel." },
+        { id: "5_3_4", type: "text", question: "Schreibe als Dezimalzahl: 15 Hundertstel.", correct: "0.15", hint: "15 Hundertstel sind 1 Zehntel und 5 Hundertstel." },
+        { id: "5_3_5", type: "text", question: "Welche Zahl liegt genau in der Mitte von 1.2 und 1.4?", correct: "1.3", hint: "Die Ziffer zwischen 2 und 4 an der Zehntelstelle." },
+        { id: "5_3_6", type: "text", question: "Welche Zahl ist am kleinsten: 0.45, 0.4 oder 0.045?", correct: "0.045", hint: "0.045 hat 0 Zehntel, die anderen haben 4 Zehntel." },
+        { id: "5_3_7", type: "number", question: "Wie viele Zehntel (z) ergeben 1 Einer (E)?", correct: "10", hint: "10 mal 0.1 ergibt 1.0." },
+        { id: "5_3_8", type: "text", question: "Schreibe als Dezimalzahl: 7 Einer und 9 Tausendstel.", correct: "7.009", hint: "Achte auf die Nullen bei Zehntel und Hundertstel!" },
+        { id: "5_3_9", type: "text", question: "Welche Zahl ist kleiner: 1.05 oder 1.50?", correct: "1.05", hint: "0 Zehntel sind kleiner als 5 Zehntel." },
+        { id: "5_3_10", type: "text", question: "Was ist der Wert von 3 Zehnteln plus 5 Hundertsteln?", correct: "0.35", hint: "3 an der z-Stelle, 5 an der h-Stelle." },
+        { id: "5_3_11", type: "text", question: "Welche Zahl liegt genau in der Mitte von 0.5 und 0.6?", correct: "0.55", hint: "Erweitere gedanklich zu 0.50 und 0.60." },
+        { id: "5_3_12", type: "text", question: "Schreibe als Dezimalzahl: 4 Hundertstel.", correct: "0.04", hint: "Keine Zehntel, 4 Hundertstel." },
+        { id: "5_3_13", type: "number", question: "Wie viele Hundertstel ergeben 1 Zehntel?", correct: "10", hint: "Zehn Schritte von Hundertstel ergeben ein Zehntel." },
+        { id: "5_3_14", type: "mc", question: "Sind 0.6 und 0.60 gleich gross?", options: ["ja", "nein"], correct: "ja", hint: "Nullen am Ende nach dem Komma ändern den Wert nicht." },
+        { id: "5_3_15", type: "text", question: "Schreibe als Dezimalzahl: 12 Einer und 5 Zehntel.", correct: "12.5", hint: "Schreibe die Einer vor das Komma, Zehntel dahinter." }
+      ],
+      t5_4: [
+        { id: "5_4_1", type: "number", question: "3 Hefte kosten 4.50 CHF. Wie viel kosten 6 Hefte?", correct: "9", hint: "Verdopple den Preis." },
+        { id: "5_4_2", type: "number", question: "5 Äpfel wiegen 1 kg. Wie viel wiegen 15 Äpfel in kg?", correct: "3", hint: "Verdreifache das Gewicht." },
+        { id: "5_4_3", type: "number", question: "Ein Auto fährt in 1 Stunde 80 km. Wie weit kommt es in 3 Stunden?", correct: "240", hint: "Rechne 80 • 3." },
+        { id: "5_4_4", type: "number", question: "Für 4 Portionen braucht man 8 Kartoffeln. Wie viele braucht man für 2 Portionen?", correct: "4", hint: "Halbiere die Anzahl." },
+        { id: "5_4_5", type: "text", question: "10 Bleistifte kosten 8.00 CHF. Wie viel kostet 1 Bleistift?", correct: "0.80", hint: "Rechne 8 : 10." },
+        { id: "5_4_6", type: "number", question: "Eine Packung mit 3 Stiften kostet 6.00 CHF. Wie viel kosten 5 Stifte?", correct: "10", hint: "Berechne erst den Preis für 1 Stift (6 : 3 = 2 CHF) und rechne dann mal 5." },
+        { id: "5_4_7", type: "mc", question: "Je mehr Äpfel, desto höher der Preis. Wie heisst dieser Zusammenhang?", options: ["proportional", "unregelmässig"], correct: "proportional", hint: "Beide Grössen wachsen im gleichen Verhältnis." },
+        { id: "5_4_8", type: "number", question: "Wenn 2 Pizzen 24 CHF kosten, wie viel kostet 1 Pizza?", correct: "12", hint: "Halbiere den Preis." },
+        { id: "5_4_9", type: "number", question: "In 5 Minuten läuft Sara 600 Meter. Wie weit läuft sie in 10 Minuten?", correct: "1200", hint: "Verdopple die Strecke." },
+        { id: "5_4_10", type: "number", question: "Für 3 Kuchen braucht man 9 Eier. Wie viele Eier braucht man für 1 Kuchen?", correct: "3", hint: "Teile 9 durch 3." },
+        { id: "5_4_11", type: "number", question: "4 Liter Milch kosten 6.00 CHF. Wie viel kosten 2 Liter Milch?", correct: "3", hint: "Halbiere den Preis." },
+        { id: "5_4_12", type: "mc", question: "Wenn man die Menge halbiert, was muss man mit dem Preis tun?", options: ["halbieren", "verdoppeln", "gleich lassen"], correct: "halbieren", hint: "Proportional bedeutet gleicher Faktor auf beiden Seiten." },
+        { id: "5_4_13", type: "number", question: "Ein Läufer schafft 20 km in 2 Stunden. Wie lange braucht er für 10 km?", correct: "1", hint: "Halbiere die Zeit." },
+        { id: "5_4_14", type: "number", question: "6 Flaschen kosten 12.00 CHF. Wie viel kosten 4 Flaschen?", correct: "8", hint: "1 Flasche kostet 2 CHF. Rechne 2 • 4." },
+        { id: "5_4_15", type: "number", question: "Aus 10 kg Äpfeln erhält man 7 Liter Saft. Wie viel Saft geben 20 kg Äpfel?", correct: "14", hint: "Verdopple die Saftmenge." }
+      ],
+      t5_5: [
+        { id: "5_5_1", type: "number", question: "Berechne im Kopf: 45 + 55", correct: "100", hint: "Ergänze zu 100." },
+        { id: "5_5_2", type: "text", question: "Berechne schriftlich: 12.45 + 8.3 (Tipp: 8.30)", correct: "20.75", hint: "Komma unter Komma schreiben." },
+        { id: "5_5_3", type: "text", question: "Berechne: 50.0 - 12.5", correct: "37.5", hint: "Schreibe untereinander und ziehe ab." },
+        { id: "5_5_4", type: "number", question: "Berechne: 25 • 8", correct: "200", hint: "Tipp: 25 • 4 • 2" },
+        { id: "5_5_5", type: "number", question: "Berechne: 360 : 6", correct: "60", hint: "Lasse die Null kurz weg: 36 : 6 = 6." },
+        { id: "5_5_6", type: "text", question: "Berechne: 100 - 34.6", correct: "65.4", hint: "Ergänze von 34.6 auf 100." },
+        { id: "5_5_7", type: "number", question: "Berechne im Kopf: 15 • 4", correct: "60", hint: "Verdopple zweimal: 15 -> 30 -> 60." },
+        { id: "5_5_8", type: "number", question: "Was ergibt 1.2 + 0.8?", correct: "2", hint: "2 Zehntel und 8 Zehntel geben 1 Ganzen." },
+        { id: "5_5_9", type: "number", question: "Berechne: 1400 : 70", correct: "20", hint: "Streiche bei beiden Zahlen eine Null: 140 : 7." },
+        { id: "5_5_10", type: "text", question: "Berechne schriftlich: 5.67 + 12.4", correct: "18.07", hint: "Ergänze zu 12.40." },
+        { id: "5_5_11", type: "number", question: "Berechne: 80 • 50", correct: "4000", hint: "Rechne 8 • 5 und hänge zwei Nullen an." },
+        { id: "5_5_12", type: "text", question: "Was ergibt 7.5 - 2.3?", correct: "5.2", hint: "Ziehe die Zehntel ab und die Einer ab." },
+        { id: "5_5_13", type: "text", question: "Berechne: 8.4 - 3.85", correct: "4.55", hint: "Rechne 8.40 - 3.85." },
+        { id: "5_5_14", type: "number", question: "Rechne geschickt: 12 • 25", correct: "300", hint: "Rechne (12 : 4) • (25 • 4) = 3 • 100." },
+        { id: "5_5_15", type: "number", question: "Teile 100 durch 4 und addiere 75.", correct: "100", hint: "100 : 4 = 25. Addiere 75." }
+      ],
+      t5_6: [
+        { id: "5_6_1", type: "text", question: "Wie heisst ein Winkel von genau 90 Grad?", correct: "rechter Winkel", hint: "Formt ein exaktes L." },
+        { id: "5_6_2", type: "text", question: "Wie heisst ein Winkel, der 45 Grad gross ist?", correct: "spitzer Winkel", hint: "Kleiner als 90 Grad." },
+        { id: "5_6_3", type: "text", question: "Welche Winkelart hat ein Winkel von 150 Grad?", correct: "stumpfer Winkel", hint: "Zwischen 90 und 180 Grad." },
+        { id: "5_6_4", type: "number", question: "Wie viele Grad hat ein gestreckter Winkel?", correct: "180", hint: "Er bildet eine gerade Linie." },
+        { id: "5_6_5", type: "mc", question: "Ein Dreieck hat einen 90-Grad-Winkel. Wie nennt man es?", options: ["rechtwinkliges Dreieck", "spitzwinkliges Dreieck", "gleichseitiges Dreieck"], correct: "rechtwinkliges Dreieck", hint: "Der 90-Grad-Winkel bestimmt den Namen." },
+        { id: "5_6_6", type: "text", question: "Wie nennt man einen Winkel von 200 Grad?", correct: "überstumpfer Winkel", hint: "Grösser als 180 Grad." },
+        { id: "5_6_7", type: "number", question: "Wie viele Grad hat ein Vollwinkel?", correct: "360", hint: "Einmal ganz im Kreis herum." },
+        { id: "5_6_8", type: "number", question: "Wie viele Ecken hat ein Dreieck?", correct: "3", hint: "Geometrische Grundform." },
+        { id: "5_6_9", type: "text", question: "Wie nennt man ein Viereck mit 4 gleichen Seiten und vier 90°-Winkeln?", correct: "Quadrat", hint: "Alle Seiten sind gleich lang." },
+        { id: "5_6_10", type: "text", question: "Wie heisst das dreieckige Zeichengerät zum Messen von Winkeln?", correct: "Geodreieck", hint: "Liegt in jedem Federmäppchen." },
+        { id: "5_6_11", type: "text", question: "Zwei Linien kreuzen sich im rechten Winkel. Sie stehen...", correct: "senkrecht", hint: "Gegenteil von parallel." },
+        { id: "5_6_12", type: "number", question: "Wie gross ist die Winkelsumme in jedem Dreieck?", correct: "180", hint: "Alle drei Winkel zusammen ergeben diesen Wert." },
+        { id: "5_6_13", type: "number", question: "Ein spitzer Winkel ist immer kleiner als wie viele Grad?", correct: "90", hint: "Er ist enger als eine Tischecke." },
+        { id: "5_6_14", type: "number", question: "Ein stumpfer Winkel ist immer grösser als wie viele Grad?", correct: "90", hint: "Er ist weiter als ein rechter Winkel." },
+        { id: "5_6_15", type: "number", question: "Wie viele Ecken hat ein Sechseck?", correct: "6", hint: "Wird auch Hexagon genannt." }
+      ],
+      t5_7: [
+        { id: "5_7_1", type: "number", question: "Rechne um: 2.5 km = _______ m", correct: "2500", hint: "1 km = 1000 m." },
+        { id: "5_7_2", type: "text", question: "Rechne um: 350 cm = _______ m", correct: "3.5", hint: "100 cm = 1 m." },
+        { id: "5_7_3", type: "number", question: "Wie viele Gramm sind 1.2 kg?", correct: "1200", hint: "1 kg = 1000 g." },
+        { id: "5_7_4", type: "number", question: "Rechne um: 4 Liter = _______ dl", correct: "40", hint: "1 l = 10 dl." },
+        { id: "5_7_5", type: "number", question: "Ein Paket wiegt 750 g. Wie viel fehlt noch zu 1 kg in Gramm?", correct: "250", hint: "Rechne 1000 g - 750 g." },
+        { id: "5_7_6", type: "number", question: "Rechne um: 500 ml = _______ dl", correct: "5", hint: "1 dl = 100 ml." },
+        { id: "5_7_7", type: "number", question: "Wie viele Zentimeter sind 1.5 Meter?", correct: "150", hint: "Rechne 1.5 • 100." },
+        { id: "5_7_8", type: "number", question: "Rechne um: 3.2 t = _______ kg", correct: "3200", hint: "1 t = 1000 kg." },
+        { id: "5_7_9", type: "number", question: "Du läufst 1 km und 200 m. Wie viele Meter sind das insgesamt?", correct: "1200", hint: "Mache aus 1 km zuerst 1000 m." },
+        { id: "5_7_10", type: "number", question: "Eine Flasche enthält 75 cl. Wie viele ml sind das?", correct: "750", hint: "1 cl = 10 ml." },
+        { id: "5_7_11", type: "number", question: "Rechne um: 4.5 dm = _______ cm", correct: "45", hint: "1 dm = 10 cm." },
+        { id: "5_7_12", type: "number", question: "Wie viele mm sind 2 cm?", correct: "20", hint: "1 cm = 10 mm." },
+        { id: "5_7_13", type: "number", question: "Wie viele kg sind eine halbe Tonne?", correct: "500", hint: "Eine Tonne hat 1000 kg." },
+        { id: "5_7_14", type: "number", question: "Du trinkst 3 dl von einem Liter Saft. Wie viele dl bleiben übrig?", correct: "7", hint: "1 Liter = 10 dl. Rechne 10 - 3." },
+        { id: "5_7_15", type: "number", question: "Rechne um: 12'000 m = _______ km", correct: "12", hint: "Teile durch 1000." }
+      ],
+      t5_8: [
+        { id: "5_8_1", type: "text", question: "Welcher Bruch ist grösser: 3/4 oder 2/4?", correct: "3/4", hint: "Vergleiche die Zähler." },
+        { id: "5_8_2", type: "text", question: "Runde die Zahl 5.38 auf die Zehntelstelle.", correct: "5.4", hint: "Die Hundertstelstelle ist eine 8, also runden wir auf." },
+        { id: "5_8_3", type: "number", question: "Runde die Zahl 124 auf Zehner.", correct: "120", hint: "Die Einerstelle ist eine 4, also runden wir ab." },
+        { id: "5_8_4", type: "number", question: "Runde die Zahl 8.65 auf Einer.", correct: "9", hint: "Die Zehntelstelle ist eine 6, also aufrunden." },
+        { id: "5_8_5", type: "text", question: "Welcher Bruch ist am kleinsten: 1/8, 1/2, 1/4?", correct: "1/8", hint: "Der grösste Nenner hat die kleinsten Stücke." },
+        { id: "5_8_6", type: "text", question: "Runde die Zahl 4.91 auf Zehntel.", correct: "4.9", hint: "Die Hundertstelstelle ist eine 1, also abrunden." },
+        { id: "5_8_7", type: "number", question: "Runde die Zahl 2368 auf Hunderter.", correct: "2400", hint: "Zehnerstelle ist 6, also aufrunden." },
+        { id: "5_8_8", type: "text", question: "Welcher Bruch ist kleiner: 1/5 oder 1/3?", correct: "1/5", hint: "Ein Fünftel ist kleiner als ein Drittel." },
+        { id: "5_8_9", type: "text", question: "Runde die Zahl 0.076 auf Hundertstel.", correct: "0.08", hint: "Tausendstelstelle ist 6, also aufrunden." },
+        { id: "5_8_10", type: "text", question: "Was ergibt 1/4 + 2/4? Schreibe als Bruch.", correct: "3/4", hint: "Addiere nur die Zähler." },
+        { id: "5_8_11", type: "number", question: "Runde die Zahl 99 auf Zehner.", correct: "100", hint: "Aufrunden führt zum nächsthöheren Zehner." },
+        { id: "5_8_12", type: "text", question: "Welcher Bruch entspricht genau der Hälfte von 4/8? Gekürzt schreiben.", correct: "1/4", hint: "Die Hälfte von 4/8 ist 2/8. Kürze diesen Bruch." },
+        { id: "5_8_13", type: "text", question: "Runde die Zahl 1.444 auf Zehntel.", correct: "1.4", hint: "Hundertstelstelle ist 4, also abrunden." },
+        { id: "5_8_14", type: "number", question: "Runde die Zahl 15.5 auf Einer.", correct: "16", hint: "Bei einer 5 runden wir immer auf." },
+        { id: "5_8_15", type: "text", question: "Welche Zahl liegt näher bei 5: 4.8 oder 5.15?", correct: "4.8", hint: "Berechne die Abstände: 0.2 vs 0.15. Halt! 5.15 liegt näher (Abstand 0.15)." }
+      ],
+      t5_9: [
+        { id: "5_9_1", type: "text", question: "Berechne: 0.35 • 10", correct: "3.5", hint: "Verschiebe das Komma um 1 Stelle nach rechts." },
+        { id: "5_9_2", type: "text", question: "Berechne: 12.8 : 10", correct: "1.28", hint: "Verschiebe das Komma um 1 Stelle nach links." },
+        { id: "5_9_3", type: "text", question: "Berechne: 0.007 • 100", correct: "0.7", hint: "Verschiebe das Komma um 2 Stellen nach rechts." },
+        { id: "5_9_4", type: "text", question: "Finde x: x + 5 = 12.5", correct: "7.5", hint: "Rechne die Gegenaufgabe: 12.5 - 5." },
+        { id: "5_9_5", type: "text", question: "Finde x: 3 • x = 1.5", correct: "0.5", hint: "Rechne 1.5 : 3." },
+        { id: "5_9_6", type: "text", question: "Berechne: 450 : 100", correct: "4.5", hint: "Verschiebe das Komma um 2 Stellen nach links." },
+        { id: "5_9_7", type: "text", question: "Finde x: 10 - x = 6.4", correct: "3.6", hint: "Rechne 10 - 6.4." },
+        { id: "5_9_8", type: "number", question: "Berechne: 1.25 • 100", correct: "125", hint: "Das Komma wandert um 2 Stellen nach rechts." },
+        { id: "5_9_9", type: "text", question: "Berechne: 7 : 100", correct: "0.07", hint: "Komma um 2 Stellen nach links verschieben." },
+        { id: "5_9_10", type: "number", question: "Finde x: x / 2 = 4.5", correct: "9", hint: "Multipliziere 4.5 mit 2." },
+        { id: "5_9_11", type: "number", question: "Rechne aus: 2 • (3 + 4.5)", correct: "15", hint: "Rechne zuerst die Klammer aus (7.5)." },
+        { id: "5_9_12", type: "number", question: "Berechne: 0.08 • 1000", correct: "80", hint: "Verschiebe das Komma um 3 Stellen nach rechts." },
+        { id: "5_9_13", type: "text", question: "Finde x: x - 2.5 = 7", correct: "9.5", hint: "Rechne 7 + 2.5." },
+        { id: "5_9_14", type: "number", question: "Rechne aus: 10 + 5 • 2", correct: "20", hint: "Denke an Punkt-vor-Strich!" },
+        { id: "5_9_15", type: "text", question: "Berechne: 14.5 : 10", correct: "1.45", hint: "Verschiebe das Komma um 1 Stelle nach links." }
+      ],
+      t5_10: [
+        { id: "5_10_1", type: "number", question: "Wie viele Ecken hat ein Quader?", correct: "8", hint: "Ein Quader hat die gleiche Eckenanzahl wie ein Würfel." },
+        { id: "5_10_2", type: "number", question: "Wie viele Flächen hat ein Würfel?", correct: "6", hint: "Denke an einen Spielwürfel." },
+        { id: "5_10_3", type: "number", question: "Wie viele Kanten hat ein Würfel?", correct: "12", hint: "Zähle die Linien." },
+        { id: "5_10_4", type: "number", question: "Ein Würfelgebäude hat auf einem 2x2 Feld diese Steine: Reihe 1: 3, 2 | Reihe 2: 1, 0. Gesamtwürfel?", correct: "6", hint: "Zähle alle Höhen zusammen: 3 + 2 + 1 + 0." },
+        { id: "5_10_5", type: "text", question: "Welcher Körper hat keine Ecken und keine Kanten, sondern nur eine gekrümmte Fläche?", correct: "Kugel", hint: "Ein Fussball hat diese Form." },
+        { id: "5_10_6", type: "number", question: "Wie viele Flächen hat eine Pyramide mit quadratischer Grundfläche?", correct: "5", hint: "1 Grundfläche und 4 Dreiecksflächen." },
+        { id: "5_10_7", type: "mc", question: "Bleibt die Grösse einer Figur beim Spiegeln gleich?", options: ["ja", "nein"], correct: "ja", hint: "Spiegeln verändert nur die Ausrichtung, nicht die Grösse." },
+        { id: "5_10_8", type: "number", question: "Wie viele Kanten hat ein Prisma mit dreieckiger Grundfläche?", correct: "9", hint: "3 unten, 3 oben, 3 an den Seiten." },
+        { id: "5_10_9", type: "number", question: "Ein Würfelgebäude hat 10 Würfel. Der Plan hat vier Felder. Drei zeigen 2, 3 und 4. Was zeigt das vierte?", correct: "1", hint: "Rechne 10 minus die Summe der drei anderen." },
+        { id: "5_10_10", type: "number", question: "Wie viele Symmetrieachsen hat ein Quadrat?", correct: "4", hint: "2 Diagonalen und 2 Mittellinien." },
+        { id: "5_10_11", type: "number", question: "Wie viele Ecken hat eine Pyramide mit quadratischer Grundfläche?", correct: "5", hint: "4 Ecken unten, 1 Ecke an der Spitze." },
+        { id: "5_10_12", type: "text", question: "Welcher Körper hat 2 kreisförmige Flächen und 1 Mantelfläche?", correct: "Zylinder", hint: "Sieht aus wie eine Konservendose." },
+        { id: "5_10_13", type: "mc", question: "Hat ein perfekter Kreis unendlich viele Symmetrieachsen?", options: ["ja", "nein"], correct: "ja", hint: "Man kann ihn durch jeden Durchmesser falten." },
+        { id: "5_10_14", type: "number", question: "Wie viele Kanten hat ein Quader?", correct: "12", hint: "Genau so viele wie ein Würfel." },
+        { id: "5_10_15", type: "number", question: "Wie viele Flächen hat ein Zylinder insgesamt?", correct: "3", hint: "Boden, Deckel und Mantel." }
+      ],
+      t5_11: [
+        { id: "5_11_1", type: "number", question: "Berechne den Mittelwert der Zahlen: 4, 6, 8", correct: "6", hint: "Rechne (4+6+8) : 3." },
+        { id: "5_11_2", type: "number", question: "Berechne den Durchschnitt der Noten: 5, 5, 4, 6", correct: "5", hint: "Rechne (5+5+4+6) : 4." },
+        { id: "5_11_3", type: "number", question: "Mittelwert von: 10, 20, 30, 40", correct: "25", hint: "Rechne die Summe (100) geteilt durch 4." },
+        { id: "5_11_4", type: "number", question: "Ein Ei wiegt ca. 60g. Wie viel wiegen ungefähr 10 Eier in Gramm?", correct: "600", hint: "Rechne 60 • 10." },
+        { id: "5_11_5", type: "number", question: "20 Kinder trinken je 5 dl Wasser. Wie viele Liter sind das?", correct: "10", hint: "Rechne 20 • 5 = 100 dl. Wandle um in Liter." },
+        { id: "5_11_6", type: "number", question: "Mittelwert von: 1.5 m, 2.5 m, 2.0 m in Metern?", correct: "2", hint: "Rechne (1.5 + 2.5 + 2) : 3." },
+        { id: "5_11_7", type: "mc", question: "Schätze: Wie hoch ist ein normales Klassenzimmer?", options: ["3 m", "10 m", "1.5 m"], correct: "3 m", hint: "Ungefähr die doppelte Körpergrösse eines Erwachsenen." },
+        { id: "5_11_8", type: "mc", question: "Schätze: Wie schwer ist ein Schüler der 5. Klasse ungefähr?", options: ["35 kg", "150 kg", "10 kg"], correct: "35 kg", hint: "Ein realistisches Gewicht für ein 10-11-jähriges Kind." },
+        { id: "5_11_9", type: "number", question: "Mittelwert von: 0, 10, 20", correct: "10", hint: "Rechne (0 + 10 + 20) : 3." },
+        { id: "5_11_10", type: "text", question: "Wie lautet der mathematische Begriff für den Durchschnitt?", correct: "Mittelwert", hint: "Fängt mit 'M' an." },
+        { id: "5_11_11", type: "number", question: "Wurfweiten: 12m, 15m, 18m. Durchschnittliche Weite?", correct: "15", hint: "Rechne (12 + 15 + 18) : 3." },
+        { id: "5_11_12", type: "mc", question: "Schätze: Wie lang ist ein normales Auto?", options: ["4.5 m", "15 m", "1.5 m"], correct: "4.5 m", hint: "Ein parkiertes Auto nimmt ca. 4-5 Meter ein." },
+        { id: "5_11_13", type: "number", question: "Mittelwert von: 9, 11, 10, 10", correct: "10", hint: "Rechne die Summe geteilt durch 4." },
+        { id: "5_11_14", type: "number", question: "Ein Paket wiegt ca. 200g. Wie schwer sind 5 dieser Pakete in Gramm?", correct: "1000", hint: "Rechne 200 • 5." },
+        { id: "5_11_15", type: "number", question: "Mittelwert von: 4.5 und 5.5", correct: "5", hint: "Die Mitte von 4.5 und 5.5." }
+      ]
+    };
+
+    /* --- STATE MANAGEMENT --- */
+    const STATE = {
+      studentName: '',
+      progress: {},      // Structure: { t5_1: { "5_1_1": true, ... } }
+      attempts: {},      // Structure: { "5_1_1": 0 }
+      mistakes: {},      // Structure: { "5_1_1": 0 }
+      currentQuestion: {
+        t5_1: 0, t5_2: 0, t5_3: 0, t5_4: 0, t5_5: 0,
+        t5_6: 0, t5_7: 0, t5_8: 0, t5_9: 0, t5_10: 0, t5_11: 0
+      },
+      theme: 'light',
+      audioEnabled: true
+    };
+
+    const MOTIVATIONAL_QUOTES = [
+      "Super gemacht! ⭐",
+      "Korrekt! Du bist spitze! 🚀",
+      "Klasse! Weiter so! 🌈",
+      "Ganz genau! Richtig gelöst! 🎉",
+      "Ausgezeichnet! Du hast es verstanden! 💎"
+    ];
+
+    const TOPIC_NAMES = {
+      t5_1: "5.1 Brüche & Anteile",
+      t5_2: "5.2 Raster & Koordinaten",
+      t5_3: "5.3 Dezimalzahlen",
+      t5_4: "5.4 Wertetabellen",
+      t5_5: "5.5 Flexibel rechnen",
+      t5_6: "5.6 Formen & Winkel",
+      t5_7: "5.7 Rechnen mit Grössen",
+      t5_8: "5.8 Runden & Ordnen",
+      t5_9: "5.9 Dezimalzahlen & Terme",
+      t5_10: "5.10 Körper & Symmetrie",
+      t5_11: "5.11 Mittelwert & Schätzen"
+    };
+
+    // Load data from localStorage on start
+    function initApp() {
+      const savedData = localStorage.getItem('mathe_repetition_5_adv');
+      if (savedData) {
+        try {
+          const parsed = JSON.parse(savedData);
+          STATE.studentName = parsed.studentName || '';
+          STATE.progress = parsed.progress || {};
+          STATE.attempts = parsed.attempts || {};
+          STATE.mistakes = parsed.mistakes || {};
+          STATE.currentQuestion = parsed.currentQuestion || STATE.currentQuestion;
+          STATE.theme = parsed.theme || 'light';
+          STATE.audioEnabled = parsed.audioEnabled !== false;
+        } catch(e) {
+          console.error("Error loading localStorage", e);
+        }
+      }
+
+      // Initialize Name
+      document.getElementById('kid-name-input').value = STATE.studentName;
+      updateName(STATE.studentName);
+      
+      // Setup Initial Theme
+      document.getElementById('theme-select').value = STATE.theme;
+      changeTheme(STATE.theme);
+      
+      // Update Audio Button
+      updateAudioButtonText();
+
+      // Show Dashboard on start
+      showSection('dashboard');
+      
+      // Initialize interactive widgets
+      updateFractionWidget();
+      initCoordinateGrid();
+      updateSizeWidget();
+      updateRoundWidget();
+      initSymmetryGrid();
+      updateAverageChart();
+      
+      // Renders
+      renderAllQuizProgressDots();
+      renderAllQuizzes();
+      updateProgressDisplay();
+      updateDashboardDiagnostics();
+      updateAdminPanel();
+      buildPrintWorkbook();
+    }
+
+    /* --- SIDEBAR & VIEW TOGGLING --- */
+    function showSection(sectId) {
+      // Hide all sections
+      document.querySelectorAll('.topic-section').forEach(sect => {
+        sect.classList.add('hidden');
+      });
+      
+      // Show requested section
+      const targetSect = document.getElementById(sectId === 'dashboard' ? 'sect-dashboard' : `sect-${sectId}`);
+      if (targetSect) {
+        targetSect.classList.remove('hidden');
+      }
+
+      // Update sidebar links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      const activeLink = document.getElementById(`btn-${sectId}`);
+      if (activeLink) {
+        activeLink.classList.add('active');
+      }
+
+      // Close mobile menu
+      if (window.innerWidth <= 1024) {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebar-overlay').classList.remove('open');
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebar-overlay').classList.toggle('open');
+    }
+
+    function switchTab(topicId, tabName) {
+      const theoryTab = document.getElementById(`tab-${topicId}-theory`);
+      const quizTab = document.getElementById(`tab-${topicId}-quiz`);
+      
+      const buttons = document.querySelectorAll(`#sect-${topicId} .tab-btn`);
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      if (tabName === 'theory') {
+        theoryTab.classList.remove('hidden');
+        quizTab.classList.add('hidden');
+        event.target.classList.add('active');
+      } else {
+        theoryTab.classList.add('hidden');
+        quizTab.classList.remove('hidden');
+        event.target.classList.add('active');
+        // render just in case
+        renderQuiz(topicId);
+      }
+    }
+
+    function updateName(name) {
+      STATE.studentName = name;
+      document.getElementById('kid-name-display').innerText = name ? `für ${name}` : '';
+      saveState();
+      updateAdminPanel();
+    }
+
+    /* --- THEME & AUDIO SYSTEM --- */
+    function changeTheme(themeName) {
+      document.body.className = '';
+      if (themeName !== 'light') {
+        document.body.classList.add(`theme-${themeName}`);
+      }
+      STATE.theme = themeName;
+      saveState();
+    }
+
+    let audioCtx = null;
+    function toggleAudio() {
+      STATE.audioEnabled = !STATE.audioEnabled;
+      updateAudioButtonText();
+      saveState();
+    }
+
+    function updateAudioButtonText() {
+      const btn = document.getElementById('audio-btn');
+      btn.innerText = STATE.audioEnabled ? "🔊 Ton an" : "🔇 Ton aus";
+    }
+
+    function playSound(isCorrect) {
+      if (!STATE.audioEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        
+        if (isCorrect) {
+          const now = audioCtx.currentTime;
+          playTone(523.25, 0.1, now);
+          playTone(659.25, 0.1, now + 0.1);
+          playTone(783.99, 0.2, now + 0.2);
+        } else {
+          const now = audioCtx.currentTime;
+          playTone(180, 0.15, now);
+          playTone(130, 0.25, now + 0.15);
+        }
+      } catch(e) {
+        console.error("Audio error", e);
+      }
+    }
+
+    function playTone(freq, duration, time) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, time);
+      
+      gain.gain.setValueAtTime(0.15, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+      
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      
+      osc.start(time);
+      osc.stop(time + duration);
+    }
+
+    /* --- STATE PERSISTENCE --- */
+    function saveState() {
+      localStorage.setItem('mathe_repetition_5_adv', JSON.stringify(STATE));
+    }
+
+    function resetData() {
+      if (confirm("Möchtest du all deine Sterne und Fortschritte wirklich zurücksetzen?")) {
+        localStorage.removeItem('mathe_repetition_5_adv');
+        STATE.progress = {};
+        STATE.attempts = {};
+        STATE.mistakes = {};
+        STATE.currentQuestion = {
+          t5_1: 0, t5_2: 0, t5_3: 0, t5_4: 0, t5_5: 0,
+          t5_6: 0, t5_7: 0, t5_8: 0, t5_9: 0, t5_10: 0, t5_11: 0
+        };
+        STATE.studentName = '';
+        STATE.theme = 'light';
+        STATE.audioEnabled = true;
+        
+        initApp();
+      }
+    }
+
+    /* --- CONFETTI ANIMATION --- */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimationId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function triggerConfetti() {
+      confettiParticles = [];
+      const colors = ['#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#ef4444'];
+      for (let i = 0; i < 80; i++) {
+        confettiParticles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight + 20,
+          vx: (Math.random() - 0.5) * 15,
+          vy: -Math.random() * 15 - 10,
+          r: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          opacity: 1,
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 10
+        });
+      }
+      if (confettiAnimationId) cancelAnimationFrame(confettiAnimationId);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let active = false;
+      
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.4;
+        p.vx *= 0.98;
+        p.rotation += p.rotationSpeed;
+        
+        if (p.vy > 0) {
+          p.opacity -= 0.02;
+        }
+
+        if (p.opacity > 0 && p.y < confettiCanvas.height) {
+          active = true;
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rotation * Math.PI / 180);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.globalAlpha = p.opacity;
+          confettiCtx.fillRect(-p.r, -p.r, p.r * 2, p.r * 2);
+          confettiCtx.restore();
+        }
+      });
+
+      if (active) {
+        confettiAnimationId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* --- QUIZ RENDERER & LOGIC --- */
+    function renderAllQuizProgressDots() {
+      const topics = Object.keys(EXERCISES);
+      topics.forEach(t => {
+        const dotsContainer = document.getElementById(`dots-${t}`);
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        
+        for (let i = 0; i < 15; i++) {
+          const dot = document.createElement('div');
+          dot.className = 'progress-dot';
+          dot.title = `Aufgabe ${i+1}`;
+          dot.onclick = () => {
+            STATE.currentQuestion[t] = i;
+            renderQuiz(t);
+            saveState();
+          };
+          dotsContainer.appendChild(dot);
+        }
+      });
+    }
+
+    function renderAllQuizzes() {
+      Object.keys(EXERCISES).forEach(t => {
+        renderQuiz(t);
+      });
+    }
+
+    function renderQuiz(topicId) {
+      const qIndex = STATE.currentQuestion[topicId];
+      const qData = EXERCISES[topicId][qIndex];
+      const card = document.getElementById(`card-${topicId}`);
+      if (!card) return;
+
+      // Update dots classes
+      const dots = document.querySelectorAll(`#dots-${topicId} .progress-dot`);
+      dots.forEach((dot, idx) => {
+        dot.className = 'progress-dot';
+        if (idx === qIndex) dot.classList.add('active');
+        
+        const qId = EXERCISES[topicId][idx].id;
+        if (STATE.progress[topicId] && STATE.progress[topicId][qId]) {
+          dot.classList.add('correct');
+        } else if (STATE.attempts[qId] > 0) {
+          dot.classList.add('incorrect');
+        }
+      });
+
+      const isSolved = STATE.progress[topicId] && STATE.progress[topicId][qData.id];
+
+      // Formulate dynamic input element
+      let inputHtml = '';
+      if (qData.type === 'mc') {
+        inputHtml = `<div class="mc-options">`;
+        qData.options.forEach(opt => {
+          const checked = isSolved && opt === qData.correct ? 'checked disabled' : '';
+          const disabled = isSolved ? 'disabled' : '';
+          inputHtml += `
+            <label class="mc-option">
+              <input type="radio" name="quiz-radio-${qData.id}" value="${opt}" ${checked} ${disabled}>
+              ${opt}
+            </label>
+          `;
+        });
+        inputHtml += `</div>`;
+      } else {
+        const disabled = isSolved ? 'disabled' : '';
+        const value = isSolved ? qData.correct : '';
+        const placeholder = qData.type === 'number' ? 'Zahl eingeben (z.B. 4.5)' : 'Deine Antwort...';
+        inputHtml = `
+          <input type="${qData.type === 'number' ? 'text' : 'text'}" 
+                 id="quiz-input-${qData.id}" 
+                 class="input-field" 
+                 placeholder="${placeholder}" 
+                 value="${value}" 
+                 ${disabled}>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="quiz-question-header">
+          <span>Aufgabe ${qIndex + 1} von 15</span>
+          <span>Status: ${isSolved ? '✅ Gelöst' : '⏳ Offen'}</span>
+        </div>
+        <div class="question">${qData.question}</div>
+        
+        <div>
+          ${inputHtml}
+          <div class="feedback-message" id="quiz-fb-${qData.id}"></div>
+          <div class="hint-box" id="quiz-hint-${qData.id}">${qData.hint}</div>
+        </div>
+
+        <div class="quiz-controls">
+          <button class="btn btn-secondary" onclick="prevQuestion('${topicId}')" ${qIndex === 0 ? 'disabled' : ''}>⬅️ Zurück</button>
+          <button class="btn btn-primary" id="quiz-check-btn-${qData.id}" onclick="validateQuizAnswer('${topicId}', '${qData.id}')" ${isSolved ? 'disabled' : ''}>✔️ Prüfen</button>
+          <button class="btn btn-secondary" id="quiz-hint-btn-${qData.id}" onclick="showQuizHint('${qData.id}')" ${isSolved ? 'disabled' : ''}>💡 Tipp</button>
+          <button class="btn btn-primary" onclick="nextQuestion('${topicId}')" ${qIndex === 14 ? 'disabled' : ''} style="margin-left:auto;">Weiter ➡️</button>
+        </div>
+      `;
+    }
+
+    function prevQuestion(topicId) {
+      if (STATE.currentQuestion[topicId] > 0) {
+        STATE.currentQuestion[topicId]--;
+        renderQuiz(topicId);
+        saveState();
+      }
+    }
+
+    function nextQuestion(topicId) {
+      if (STATE.currentQuestion[topicId] < 14) {
+        STATE.currentQuestion[topicId]++;
+        renderQuiz(topicId);
+        saveState();
+      }
+    }
+
+    function showQuizHint(qId) {
+      const hb = document.getElementById(`quiz-hint-${qId}`);
+      if (hb) {
+        hb.style.display = 'block';
+      }
+    }
+
+    function validateQuizAnswer(topicId, qId) {
+      const qData = EXERCISES[topicId].find(e => e.id === qId);
+      if (!qData) return;
+
+      // Track attempts
+      STATE.attempts[qId] = (STATE.attempts[qId] || 0) + 1;
+
+      let userVal = '';
+      if (qData.type === 'mc') {
+        const selected = document.querySelector(`input[name="quiz-radio-${qId}"]:checked`);
+        if (selected) userVal = selected.value.trim().toLowerCase();
+      } else {
+        const input = document.getElementById(`quiz-input-${qId}`);
+        if (input) userVal = input.value.trim().replace(',', '.').toLowerCase();
+      }
+
+      if (!userVal) {
+        alert("Bitte gib zuerst eine Antwort ein.");
+        return;
+      }
+
+      const expectedVal = qData.correct.trim().replace(',', '.').toLowerCase();
+      let isCorrect = userVal === expectedVal;
+
+      // Float comparison fallback
+      if (!isCorrect && !isNaN(parseFloat(userVal)) && !isNaN(parseFloat(expectedVal))) {
+        isCorrect = Math.abs(parseFloat(userVal) - parseFloat(expectedVal)) < 0.01;
+      }
+
+      const fb = document.getElementById(`quiz-fb-${qId}`);
+      fb.style.display = 'block';
+
+      if (isCorrect) {
+        const quote = MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)];
+        fb.className = "feedback-message feedback-correct";
+        fb.innerHTML = `<strong>Richtig!</strong> ${quote}`;
+        
+        playSound(true);
+        triggerConfetti();
+
+        // Mark solved
+        if (!STATE.progress[topicId]) STATE.progress[topicId] = {};
+        STATE.progress[topicId][qId] = true;
+        
+        saveState();
+        updateProgressDisplay();
+        updateDashboardDiagnostics();
+        updateAdminPanel();
+
+        // Disable input controls
+        if (qData.type === 'mc') {
+          document.querySelectorAll(`input[name="quiz-radio-${qId}"]`).forEach(r => r.disabled = true);
+        } else {
+          document.getElementById(`quiz-input-${qId}`).disabled = true;
+        }
+        document.getElementById(`quiz-check-btn-${qId}`).disabled = true;
+        document.getElementById(`quiz-hint-btn-${qId}`).disabled = true;
+
+        // Auto transition after 1.5 seconds to next question if not at the end
+        setTimeout(() => {
+          if (STATE.currentQuestion[topicId] < 14) {
+            nextQuestion(topicId);
+          }
+        }, 1500);
+
+      } else {
+        fb.className = "feedback-message feedback-incorrect";
+        fb.innerHTML = `<strong>Leider nicht richtig.</strong> Versuche es noch einmal oder nutze den Tipp!`;
+        playSound(false);
+
+        // Increment mistakes log
+        STATE.mistakes[qId] = (STATE.mistakes[qId] || 0) + 1;
+        saveState();
+        updateAdminPanel();
+      }
+
+      // Update active dot color immediately
+      renderQuiz(topicId);
+    }
+
+    /* --- DASHBOARD PROGRESS & DIAGNOSTICS --- */
+    function updateProgressDisplay() {
+      const topics = Object.keys(EXERCISES);
+      let totalSolved = 0;
+      
+      topics.forEach(t => {
+        const solvedCount = STATE.progress[t] ? Object.keys(STATE.progress[t]).length : 0;
+        totalSolved += solvedCount;
+
+        // Badge in sidebar
+        const badge = document.getElementById(`badge-${t}`);
+        if (badge) badge.innerText = `${solvedCount}/15`;
+      });
+
+      const totalTasks = 165;
+      const percent = (totalSolved / totalTasks) * 100;
+      document.getElementById('overall-progress-bar').style.width = `${percent}%`;
+      document.getElementById('overall-progress-text').innerText = `${totalSolved} von ${totalTasks} Aufgaben gelöst`;
+      document.getElementById('stars-total-text').innerText = `⭐ ${totalSolved}/${totalTasks}`;
+
+      // Build dashboard grid cards
+      buildDashboardGrid();
+    }
+
+    function buildDashboardGrid() {
+      const grid = document.getElementById('dashboard-topics-grid');
+      grid.innerHTML = '';
+
+      Object.keys(EXERCISES).forEach(t => {
+        const solved = STATE.progress[t] ? Object.keys(STATE.progress[t]).length : 0;
+        
+        let statusClass = 'badge-secondary';
+        let statusText = 'Nicht gestartet';
+        let badgeStyle = 'background-color: var(--bg-input); color: var(--text-secondary);';
+        let icon = '';
+
+        if (solved === 15) {
+          statusText = '👑 MEISTER (15/15)';
+          badgeStyle = 'background-color: var(--success-light); color: var(--success);';
+          icon = '🏆 ';
+        } else if (solved >= 10) {
+          statusText = '🟡 Auf gutem Weg (' + solved + '/15)';
+          badgeStyle = 'background-color: var(--warning-light); color: var(--warning);';
+        } else if (solved > 0) {
+          statusText = '🔴 Übung empfohlen (' + solved + '/15)';
+          badgeStyle = 'background-color: var(--error-light); color: var(--error);';
+        }
+
+        const card = document.createElement('div');
+        card.className = 'db-card';
+        card.onclick = () => showSection(t);
+        card.innerHTML = `
+          <h3>${icon}${TOPIC_NAMES[t]}</h3>
+          <p>Klicke hier, um die Theorie zu lesen und alle 15 interaktiven Aufgaben zu bearbeiten.</p>
+          <span class="badge" style="${badgeStyle}">${statusText}</span>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateDashboardDiagnostics() {
+      const diagContainer = document.getElementById('diagnostic-recommendations');
+      diagContainer.innerHTML = '';
+
+      const topics = Object.keys(EXERCISES);
+      const luecken = [];
+      const meister = [];
+      const uebung = [];
+
+      topics.forEach(t => {
+        const solved = STATE.progress[t] ? Object.keys(STATE.progress[t]).length : 0;
+        if (solved === 15) meister.push(TOPIC_NAMES[t]);
+        else if (solved >= 10) uebung.push({ name: TOPIC_NAMES[t], solved });
+        else luecken.push({ name: TOPIC_NAMES[t], solved });
+      });
+
+      let html = '';
+
+      // Meister message
+      if (meister.length === topics.length) {
+        html += `
+          <div class="diag-box diag-meister">
+            🎉 <strong>Hervorragend!</strong> Du hast den gesamten Schulstoff der 5. Klasse vollständig gemeistert! Du bist ein wahrer Mathe-König/eine wahre Mathe-Königin! 👑
+          </div>
+        `;
+      } else {
+        if (meister.length > 0) {
+          html += `
+            <div class="diag-box diag-meister">
+              🟢 <strong>Das kannst du super:</strong> In den Themen <strong>${meister.join(', ')}</strong> bist du bereits ein absoluter Meister! Klasse Arbeit!
+            </div>
+          `;
+        }
+
+        if (uebung.length > 0) {
+          html += `
+            <div class="diag-box diag-uebung">
+              🟡 <strong>Fast geschafft:</strong> Bei <strong>${uebung.map(u => u.name).join(', ')}</strong> fehlen dir nur noch ganz wenige Aufgaben zur goldenen Krone.
+            </div>
+          `;
+        }
+
+        if (luecken.length > 0) {
+          const listText = luecken.map(l => `${l.name} (${l.solved}/15 gelöst)`).join(', ');
+          html += `
+            <div class="diag-box diag-luecken">
+              🔴 <strong>Hier lohnt sich weiteres Lernen:</strong> Bearbeite als nächstes die Aufgaben zu <strong>${listText}</strong>, um offene Wissenslücken zu schliessen.
+            </div>
+          `;
+        }
+      }
+
+      // Add a smart recommendation quote
+      if (luecken.length > 0) {
+        const nextTopic = luecken[0].name;
+        html += `
+          <p style="font-size:13px; font-weight:600; margin-top:10px; color:var(--text-secondary);">
+            💡 <strong>Tipp für dich:</strong> Mach heute doch ein paar Aufgaben im Thema <strong>${nextTopic}</strong>!
+          </p>
+        `;
+      }
+
+      diagContainer.innerHTML = html;
+    }
+
+    /* --- TEACHER / ADMIN PANEL --- */
+    function updateAdminPanel() {
+      const tbody = document.getElementById('admin-stats-tbody');
+      tbody.innerHTML = '';
+
+      let totalSolved = 0;
+      let totalAttempts = 0;
+      let totalMistakes = 0;
+
+      Object.keys(EXERCISES).forEach(t => {
+        const solved = STATE.progress[t] ? Object.keys(STATE.progress[t]).length : 0;
+        totalSolved += solved;
+
+        // Calc topic attempts and mistakes
+        let topicAttempts = 0;
+        let topicMistakes = 0;
+        EXERCISES[t].forEach(e => {
+          topicAttempts += (STATE.attempts[e.id] || 0);
+          topicMistakes += (STATE.mistakes[e.id] || 0);
+        });
+
+        totalAttempts += topicAttempts;
+        totalMistakes += topicMistakes;
+
+        const successRate = topicAttempts > 0 ? Math.round(((topicAttempts - topicMistakes) / topicAttempts) * 100) : 100;
+        
+        let status = '🔴 Lückenhaft';
+        if (solved === 15) status = '🟢 Meisterhaft';
+        else if (solved >= 10) status = '🟡 Gut';
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><strong>${TOPIC_NAMES[t]}</strong></td>
+          <td>${solved} / 15 gelöst</td>
+          <td>${successRate}%</td>
+          <td>${topicMistakes} Fehler</td>
+          <td>${status}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      // Total stats row
+      const totalSuccessRate = totalAttempts > 0 ? Math.round(((totalAttempts - totalMistakes) / totalAttempts) * 100) : 100;
+      const totalRow = document.createElement('tr');
+      totalRow.style.fontWeight = 'bold';
+      totalRow.style.backgroundColor = 'var(--bg-input)';
+      totalRow.innerHTML = `
+        <td>Gesamtauswertung</td>
+        <td>${totalSolved} / 165 gelöst</td>
+        <td>${totalSuccessRate}%</td>
+        <td>${totalMistakes} Fehler</td>
+        <td>${totalSolved === 165 ? '🏆 Bestanden' : 'Lernphase'}</td>
+      `;
+      tbody.appendChild(totalRow);
+
+      // Generate text report
+      generateTextReport(totalSolved, totalSuccessRate, totalMistakes);
+    }
+
+    function generateTextReport(totalSolved, successRate, totalMistakes) {
+      const name = STATE.studentName || '[Kein Name angegeben]';
+      const date = new Date().toLocaleDateString('de-CH');
+      
+      let meister = [];
+      let luecken = [];
+      Object.keys(EXERCISES).forEach(t => {
+        const solved = STATE.progress[t] ? Object.keys(STATE.progress[t]).length : 0;
+        if (solved === 15) meister.push(TOPIC_NAMES[t]);
+        else if (solved < 10) luecken.push(`${TOPIC_NAMES[t]} (${solved}/15)`);
+      });
+
+      let text = `LERNFORTSCHRITTS-BERICHT MATHEMATIK 5. KLASSE\n`;
+      text += `Schüler/in: ${name}\n`;
+      text += `Datum: ${date}\n`;
+      text += `--------------------------------------------------------\n`;
+      text += `Gesamtfortschritt: ${totalSolved} von 165 Aufgaben gelöst (${Math.round(totalSolved/1.65)}%)\n`;
+      text += `Erfolgsquote: ${successRate}% bei allen Lösungsversuchen\n`;
+      text += `Anzahl Fehlversuche: ${totalMistakes}\n`;
+      text += `--------------------------------------------------------\n`;
+      text += `GEMEISTERTE THEMEN (100%):\n`;
+      text += meister.length > 0 ? ` - ${meister.join('\n - ')}\n` : ` - Keine (bisher)\n`;
+      text += `\nLERNBEDARF / OFFENE LÜCKEN (unter 10/15 gelöst):\n`;
+      text += luecken.length > 0 ? ` - ${luecken.join('\n - ')}\n` : ` - Keine grossen Lücken mehr! 👍\n`;
+      text += `--------------------------------------------------------\n`;
+      text += `Erstellt mit der Mathe-Repetitionsplattform 5. Klasse`;
+
+      document.getElementById('admin-report-text').value = text;
+    }
+
+    function copyAdminReport() {
+      const ta = document.getElementById('admin-report-text');
+      ta.select();
+      document.execCommand('copy');
+      alert('Der Fortschrittsbericht wurde in die Zwischenablage kopiert!');
+    }
+
+    /* --- DYNAMIC PRINT DOSSIER GENERATION --- */
+    function buildPrintWorkbook() {
+      const container = document.getElementById('print-workbook-sections');
+      container.innerHTML = '';
+
+      Object.keys(EXERCISES).forEach(t => {
+        const sec = document.createElement('div');
+        sec.className = 'print-section';
+
+        // Extract theory summary block for this section
+        let theorySnippet = '';
+        if (t === 't5_1') theorySnippet = 'Ein Bruch besteht aus Zähler (oben) und Nenner (unten). Der Nenner bestimmt die Teilung, der Zähler die Anzahl dieser Teile. Z.B. sind 3 von 4 Teilen 3/4.';
+        else if (t === 't5_2') theorySnippet = 'Koordinaten werden als P(x, y) angegeben. Gehe erst waagerecht (x), dann senkrecht (y). Parallele Geraden kreuzen sich nie, senkrechte Geraden bilden einen 90°-Winkel.';
+        else if (t === 't5_3') theorySnippet = 'Die Stellen nach dem Komma heissen Zehntel (z), Hundertstel (h) und Tausendstel (t). Beim Vergleichen zählt die erste Stelle nach dem Komma am stärksten. 0.3 ist grösser als 0.29.';
+        else if (t === 't5_4') theorySnippet = 'Proportionalität beschreibt gleichmässiges Wachstum (je mehr, desto mehr). Der Rechnungsfaktor muss oben und unten immer exakt multipliziert oder dividiert werden.';
+        else if (t === 't5_5') theorySnippet = 'Beim schriftlichen Addieren und Subtrahieren müssen Kommas exakt untereinander stehen. Fehlende Stellen hinter dem Komma können mit Nullen aufgefüllt werden.';
+        else if (t === 't5_6') theorySnippet = 'Winkelarten: spitz (<90°), recht (90°), stumpf (90°-180°), gestreckt (180°), überstumpf (180°-360°), voll (360°). Prüfe Skalen am Geodreieck vor dem Ablesen.';
+        else if (t === 't5_7') theorySnippet = 'Längen: 1 km = 1000 m, 1 m = 10 dm = 100 cm = 1000 mm. Gewichte: 1 t = 1000 kg = 1000000 g. Hohlmasse: 1 l = 10 dl = 100 cl = 1000 ml. Achtung vor den 10er-Umwandlungszahlen.';
+        else if (t === 't5_8') theorySnippet = 'Beim Vergleichen von Brüchen hilft es, sie auf das gleiche Modell zu bringen. Beim Runden entscheiden die Ziffern 0-4 (abrunden) und 5-9 (aufrunden) der nachfolgenden Stelle.';
+        else if (t === 't5_9') theorySnippet = 'Zehner-Multiplikation verschiebt das Komma nach rechts, Division nach links. Gleichungen löst man durch Gegenoperationen auf (aus x + 3 = 8 wird x = 8 - 3).';
+        else if (t === 't5_10') theorySnippet = 'Körper: Würfel (6 Flächen, 8 Ecken, 12 Kanten), Quader. Ansichten zeigen Gebäude von vorn, oben oder der Seite. Achsensymmetrie verlangt gleichen Abstand zur Spiegelachse.';
+        else if (t === 't5_11') theorySnippet = 'Der Mittelwert wird berechnet, indem man alle Werte addiert und das Ergebnis durch die Anzahl der Werte teilt. Schätzen hilft bei der Überprüfung der Plausibilität.';
+
+        // Build HTML
+        let exHtml = '';
+        EXERCISES[t].forEach((e, idx) => {
+          if (e.type === 'mc') {
+            let optionsText = e.options.map(o => `<div class="print-mc-option"><span class="print-checkbox"></span> ${o}</div>`).join('');
+            exHtml += `
+              <div class="print-exercise-item">
+                <strong>Aufgabe ${idx + 1}:</strong> ${e.question}
+                ${optionsText}
+              </div>
+            `;
+          } else {
+            exHtml += `
+              <div class="print-exercise-item">
+                <strong>Aufgabe ${idx + 1}:</strong> ${e.question} <span class="print-line"></span>
+              </div>
+            `;
+          }
+        });
+
+        sec.innerHTML = `
+          <h2>${TOPIC_NAMES[t]}</h2>
+          <div class="print-theory">${theorySnippet}</div>
+          <div class="print-merkkasten">
+            <strong>Merke:</strong> Stolpersteine beachten! Bearbeite die Aufgaben sorgfältig und kontrolliere deine Ergebnisse.
+          </div>
+          <div class="print-exercises-grid">
+            ${exHtml}
+          </div>
+        `;
+        container.appendChild(sec);
+      });
+    }
+
+    /* --- INTERACTIVE WIDGET FUNCTIONS --- */
+    // 5.1 Circle
+    function updateFractionWidget() {
+      const den = parseInt(document.getElementById('frac-den').value);
+      const numInput = document.getElementById('frac-num');
+      
+      let num = parseInt(numInput.value);
+      if (num > den) {
+        num = den;
+        numInput.value = den;
+      }
+      numInput.max = den;
+
+      document.getElementById('den-val').innerText = den;
+      document.getElementById('num-val').innerText = num;
+      document.getElementById('fraction-display-text').innerText = `${num} / ${den}`;
+
+      const svg = document.getElementById('fraction-svg');
+      svg.innerHTML = '';
+
+      const r = 40;
+      const cx = 50;
+      const cy = 50;
+
+      const bgCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      bgCircle.setAttribute("cx", cx);
+      bgCircle.setAttribute("cy", cy);
+      bgCircle.setAttribute("r", r);
+      bgCircle.setAttribute("fill", "var(--bg-card)");
+      bgCircle.setAttribute("stroke", "var(--border-color)");
+      bgCircle.setAttribute("stroke-width", "2");
+      svg.appendChild(bgCircle);
+
+      for (let i = 0; i < den; i++) {
+        const startAngle = (i / den) * 2 * Math.PI;
+        const endAngle = ((i + 1) / den) * 2 * Math.PI;
+
+        const x1 = cx + r * Math.cos(startAngle);
+        const y1 = cy + r * Math.sin(startAngle);
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+
+        const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z`;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        path.setAttribute("stroke", "var(--border-color)");
+        path.setAttribute("stroke-width", "1");
+        
+        if (i < num) {
+          path.setAttribute("fill", "var(--accent)");
+        } else {
+          path.setAttribute("fill", "transparent");
+        }
+        svg.appendChild(path);
+      }
+    }
+
+    // 5.2 Grid
+    function initCoordinateGrid() {
+      const grid = document.getElementById('coordinate-grid');
+      grid.innerHTML = '';
+
+      for (let y = 8; y >= 0; y--) {
+        for (let x = 0; x <= 8; x++) {
+          const cell = document.createElement('div');
+          cell.className = 'grid-cell';
+          cell.dataset.x = x;
+          cell.dataset.y = y;
+
+          if (x === 0 && y === 0) {
+            cell.innerText = "0";
+            cell.style.fontWeight = "bold";
+          } else if (x === 0) {
+            cell.innerText = y;
+            cell.style.borderRight = "2.5px solid var(--text-primary)";
+            cell.style.backgroundColor = "var(--bg-input)";
+          } else if (y === 0) {
+            cell.innerText = x;
+            cell.style.borderTop = "2.5px solid var(--text-primary)";
+            cell.style.backgroundColor = "var(--bg-input)";
+          } else {
+            cell.addEventListener('click', () => selectGridPoint(x, y));
+            cell.innerHTML = '<div style="width:4px; height:4px; border-radius:50%; background:#cbd5e1;"></div>';
+          }
+          grid.appendChild(cell);
+        }
+      }
+    }
+
+    function selectGridPoint(x, y) {
+      document.querySelectorAll('.grid-cell').forEach(c => {
+        c.classList.remove('active-coord', 'selected-dot');
+      });
+      
+      const target = document.querySelector(`.grid-cell[data-x="${x}"][data-y="${y}"]`);
+      if (target) {
+        target.classList.add('selected-dot');
+      }
+
+      const xAxisCell = document.querySelector(`.grid-cell[data-x="${x}"][data-y="0"]`);
+      const yAxisCell = document.querySelector(`.grid-cell[data-x="0"][data-y="${y}"]`);
+      if (xAxisCell) xAxisCell.classList.add('active-coord');
+      if (yAxisCell) yAxisCell.classList.add('active-coord');
+
+      document.getElementById('coord-display-text').innerText = `Gewählter Punkt: P(${x}, ${y})`;
+    }
+
+    // 5.3 Stellenwert
+    const pvState = { H: 0, Z: 0, E: 3, z: 4, h: 5, t: 0 };
+    function changePV(column, delta) {
+      pvState[column] = Math.max(0, Math.min(9, pvState[column] + delta));
+      document.getElementById(`pv-${column}`).innerText = pvState[column];
+      const val = pvState.H * 100 + pvState.Z * 10 + pvState.E + pvState.z * 0.1 + pvState.h * 0.01 + pvState.t * 0.001;
+      document.getElementById('pv-result').innerText = val.toLocaleString('de-CH', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+    }
+
+    // 5.4 Ratio
+    function updatePropWidget() {
+      const qtyInput = document.getElementById('prop-input-qty');
+      const val = parseFloat(qtyInput.value);
+      if (isNaN(val) || val < 0) {
+        document.getElementById('prop-result-val').innerText = '0.00';
+        return;
+      }
+      const price = val * 1.50;
+      document.getElementById('prop-result-val').innerText = price.toFixed(2);
+    }
+
+    // 5.6 Angle
+    function updateAngleWidget() {
+      const deg = parseInt(document.getElementById('angle-range-input').value);
+      document.getElementById('angle-degree-val').innerText = deg;
+      const needle = document.getElementById('angle-needle-element');
+      needle.style.transform = `rotate(${deg - 90}deg)`;
+
+      let name = "Spitzer Winkel";
+      if (deg === 0) name = "Nullwinkel";
+      else if (deg === 90) name = "Rechter Winkel";
+      else if (deg > 90 && deg < 180) name = "Stumpfer Winkel";
+      else if (deg === 180) name = "Gestreckter Winkel";
+      else if (deg > 180 && deg < 360) name = "Überstumpfer Winkel";
+      else if (deg === 360) name = "Vollwinkel";
+
+      document.getElementById('angle-type-name').innerText = name;
+    }
+
+    // 5.7 Sizes
+    function updateSizeWidget() {
+      const input = parseFloat(document.getElementById('size-input-val').value);
+      const unit = document.getElementById('size-input-unit').value;
+      const resDiv = document.getElementById('size-result-text');
+
+      if (isNaN(input)) {
+        resDiv.innerHTML = "Bitte eine Zahl eingeben.";
+        return;
+      }
+
+      let html = "Das entspricht:<br>";
+      if (unit === 'm') {
+        html += `• ${input * 100} cm<br>• ${input * 1000} mm<br>• ${input / 1000} km`;
+      } else if (unit === 'cm') {
+        html += `• ${input / 100} m<br>• ${input * 10} mm<br>• ${input / 100000} km`;
+      } else if (unit === 'km') {
+        html += `• ${input * 1000} m<br>• ${input * 100000} cm<br>• ${input * 1000000} mm`;
+      } else if (unit === 'kg') {
+        html += `• ${input * 1000} g<br>• ${input / 1000} t`;
+      } else if (unit === 'l') {
+        html += `• ${input * 10} dl<br>• ${input * 100} cl<br>• ${input * 1000} ml`;
+      }
+      resDiv.innerHTML = html;
+    }
+
+    // 5.8 Rounding
+    function updateRoundWidget() {
+      const slideVal = parseInt(document.getElementById('round-slider').value);
+      const val = slideVal / 100;
+      document.getElementById('round-orig-val').innerText = val.toFixed(2);
+      const rounded = Math.round(val * 10) / 10;
+      document.getElementById('round-res-val').innerText = rounded.toFixed(1);
+    }
+
+    // 5.10 Symmetrie grid
+    function initSymmetryGrid() {
+      const grid = document.getElementById('symmetry-grid-element');
+      grid.innerHTML = '';
+      
+      for (let r = 0; r < 11; r++) {
+        for (let c = 0; c < 11; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'sym-cell';
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          
+          if (c === 5) {
+            cell.className = 'sym-cell mirror-line';
+          } else {
+            cell.addEventListener('click', () => toggleSymmetryCell(r, c));
+          }
+          grid.appendChild(cell);
+        }
+      }
+
+      const pattern = [[3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [5, 2], [5, 3]];
+      pattern.forEach(([pr, pc]) => {
+        const cell = document.querySelector(`.sym-cell[data-r="${pr}"][data-c="${pc}"]`);
+        if (cell) cell.classList.add('shaded');
+      });
+    }
+
+    function toggleSymmetryCell(r, c) {
+      if (c < 6) return; 
+      const cell = document.querySelector(`.sym-cell[data-r="${r}"][data-c="${c}"]`);
+      if (cell) cell.classList.toggle('shaded');
+      checkSymmetryCorrectness();
+    }
+
+    function checkSymmetryCorrectness() {
+      let perfect = true;
+      for (let r = 0; r < 11; r++) {
+        for (let c = 0; c < 5; c++) {
+          const leftCell = document.querySelector(`.sym-cell[data-r="${r}"][data-c="${c}"]`);
+          const rightCol = 10 - c;
+          const rightCell = document.querySelector(`.sym-cell[data-r="${r}"][data-c="${rightCol}"]`);
+          
+          const leftShaded = leftCell && leftCell.classList.contains('shaded');
+          const rightShaded = rightCell && rightCell.classList.contains('shaded');
+          
+          if (leftShaded !== rightShaded) perfect = false;
+        }
+      }
+      
+      document.querySelectorAll('.sym-cell').forEach(cell => {
+        if (parseInt(cell.dataset.c) > 5) {
+          cell.style.backgroundColor = perfect && cell.classList.contains('shaded') ? 'var(--success)' : '';
+        }
+      });
+    }
+
+    function resetSymmetryGrid() {
+      initSymmetryGrid();
+    }
+
+    // 5.11 Average
+    const barValues = [40, 60, 80];
+    function adjustBar(index) {
+      const current = barValues[index - 1];
+      let next = current + 20;
+      if (next > 100) next = 20;
+      barValues[index - 1] = next;
+      updateAverageChart();
+    }
+
+    function updateAverageChart() {
+      for (let i = 1; i <= 3; i++) {
+        const bar = document.getElementById(`chart-bar-${i}`);
+        bar.style.height = `${barValues[i-1]}%`;
+        const displayVal = barValues[i-1] / 10;
+        document.getElementById(`val-bar-${i}`).innerText = displayVal;
+      }
+      const sum = barValues.reduce((a, b) => a + b, 0) / 10;
+      const avg = sum / 3;
+      document.getElementById('val-avg').innerText = avg.toFixed(1);
+      const avgLine = document.getElementById('avg-line-element');
+      avgLine.style.bottom = `${avg * 10}%`;
+    }
+
+    // Init App
+    window.onload = initApp;
+  </script>
+</body>
+</html>
