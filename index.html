@@ -984,27 +984,29 @@
       
       /* Hide standard UI */
       .sidebar, .sidebar-overlay, .top-bar, .mobile-header,
-      .main-content, #confetti-canvas {
+      .main-content, #confetti-canvas, #sect-admin {
         display: none !important;
       }
 
       /* Show only print content */
       .print-only {
         display: block !important;
-        padding: 40px;
+        padding: 20px;
       }
 
       .print-title {
-        font-size: 26pt;
+        font-size: 24pt;
         text-align: center;
         margin-bottom: 20px;
-        border-bottom: 4px solid #000000;
-        padding-bottom: 10px;
+        border-bottom: 3px solid #000000;
+        padding-bottom: 8px;
       }
 
       .print-section {
         page-break-before: always;
         break-before: always;
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
       .print-section:first-of-type {
         page-break-before: avoid;
@@ -1013,44 +1015,95 @@
 
       .print-section h2 {
         font-size: 18pt;
+        margin-top: 20px;
         margin-bottom: 12px;
         border-bottom: 2px solid #000000;
         padding-bottom: 4px;
       }
 
-      .print-theory {
+      /* Cloned theory block formatting in print */
+      .print-theory-content {
         font-size: 11pt;
         line-height: 1.5;
         margin-bottom: 16px;
       }
+      .print-theory-content h3 {
+        font-size: 13pt;
+        margin: 10px 0 6px 0;
+      }
+      .print-theory-content p {
+        margin-bottom: 8px;
+      }
+      .print-theory-content ul, .print-theory-content ol {
+        margin-left: 20px;
+        margin-bottom: 10px;
+      }
 
-      .print-merkkasten {
-        border: 2px solid #000000;
-        padding: 16px;
-        margin-bottom: 24px;
-        background-color: #f9f9f9;
-        font-size: 10.5pt;
+      /* Merkkasten printing */
+      .merkkasten {
+        background-color: #fcfcfc !important;
+        border: 2px solid #000000 !important;
+        border-left: 6px solid #333333 !important;
+        color: #000000 !important;
+        padding: 14px !important;
+        margin: 12px 0 !important;
         page-break-inside: avoid;
         break-inside: avoid;
+      }
+      .merkkasten h4 {
+        color: #000000 !important;
+      }
+      .merkkasten-icon {
+        display: none !important; /* Hide visual emoji icon on paper */
+      }
+
+      /* Reset widgets for print paper */
+      .interactive-widget {
+        background-color: transparent !important;
+        border: 1px dashed #666666 !important;
+        box-shadow: none !important;
+        padding: 12px !important;
+        margin: 12px 0 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      /* Hide active inputs/controls on paper */
+      input[type="range"],
+      input[type="number"],
+      button,
+      select,
+      .fraction-slider-group,
+      .pv-btn,
+      .control-btn,
+      .tab-group,
+      .quiz-controls,
+      .feedback-message,
+      .hint-box,
+      .mc-options {
+        display: none !important;
       }
 
       .print-exercises-grid {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 12px;
+        margin-top: 10px;
       }
 
       .print-exercise-item {
         font-size: 11pt;
+        line-height: 1.4;
         page-break-inside: avoid;
         break-inside: avoid;
+        margin-bottom: 8px;
       }
 
       .print-line {
-        border-bottom: 1px solid #000000;
-        width: 150px;
+        border-bottom: 1px dashed #000000;
+        width: 180px;
         display: inline-block;
-        margin-left: 8px;
+        margin-left: 6px;
         height: 16px;
       }
 
@@ -2597,19 +2650,15 @@
         const sec = document.createElement('div');
         sec.className = 'print-section';
 
-        // Extract theory summary block for this section
-        let theorySnippet = '';
-        if (t === 't5_1') theorySnippet = 'Ein Bruch besteht aus Zähler (oben) und Nenner (unten). Der Nenner bestimmt die Teilung, der Zähler die Anzahl dieser Teile. Z.B. sind 3 von 4 Teilen 3/4.';
-        else if (t === 't5_2') theorySnippet = 'Koordinaten werden als P(x, y) angegeben. Gehe erst waagerecht (x), dann senkrecht (y). Parallele Geraden kreuzen sich nie, senkrechte Geraden bilden einen 90°-Winkel.';
-        else if (t === 't5_3') theorySnippet = 'Die Stellen nach dem Komma heissen Zehntel (z), Hundertstel (h) und Tausendstel (t). Beim Vergleichen zählt die erste Stelle nach dem Komma am stärksten. 0.3 ist grösser als 0.29.';
-        else if (t === 't5_4') theorySnippet = 'Proportionalität beschreibt gleichmässiges Wachstum (je mehr, desto mehr). Der Rechnungsfaktor muss oben und unten immer exakt multipliziert oder dividiert werden.';
-        else if (t === 't5_5') theorySnippet = 'Beim schriftlichen Addieren und Subtrahieren müssen Kommas exakt untereinander stehen. Fehlende Stellen hinter dem Komma können mit Nullen aufgefüllt werden.';
-        else if (t === 't5_6') theorySnippet = 'Winkelarten: spitz (<90°), recht (90°), stumpf (90°-180°), gestreckt (180°), überstumpf (180°-360°), voll (360°). Prüfe Skalen am Geodreieck vor dem Ablesen.';
-        else if (t === 't5_7') theorySnippet = 'Längen: 1 km = 1000 m, 1 m = 10 dm = 100 cm = 1000 mm. Gewichte: 1 t = 1000 kg = 1000000 g. Hohlmasse: 1 l = 10 dl = 100 cl = 1000 ml. Achtung vor den 10er-Umwandlungszahlen.';
-        else if (t === 't5_8') theorySnippet = 'Beim Vergleichen von Brüchen hilft es, sie auf das gleiche Modell zu bringen. Beim Runden entscheiden die Ziffern 0-4 (abrunden) und 5-9 (aufrunden) der nachfolgenden Stelle.';
-        else if (t === 't5_9') theorySnippet = 'Zehner-Multiplikation verschiebt das Komma nach rechts, Division nach links. Gleichungen löst man durch Gegenoperationen auf (aus x + 3 = 8 wird x = 8 - 3).';
-        else if (t === 't5_10') theorySnippet = 'Körper: Würfel (6 Flächen, 8 Ecken, 12 Kanten), Quader. Ansichten zeigen Gebäude von vorn, oben oder der Seite. Achsensymmetrie verlangt gleichen Abstand zur Spiegelachse.';
-        else if (t === 't5_11') theorySnippet = 'Der Mittelwert wird berechnet, indem man alle Werte addiert und das Ergebnis durch die Anzahl der Werte teilt. Schätzen hilft bei der Überprüfung der Plausibilität.';
+        // Clone the entire theory tab content
+        const theoryDiv = document.getElementById(`tab-${t}-theory`);
+        let theoryHtml = '';
+        if (theoryDiv) {
+          const clone = theoryDiv.cloneNode(true);
+          // Remove IDs to avoid duplicates
+          clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+          theoryHtml = clone.innerHTML;
+        }
 
         // Build HTML
         let exHtml = '';
@@ -2633,9 +2682,11 @@
 
         sec.innerHTML = `
           <h2>${TOPIC_NAMES[t]}</h2>
-          <div class="print-theory">${theorySnippet}</div>
-          <div class="print-merkkasten">
-            <strong>Merke:</strong> Stolpersteine beachten! Bearbeite die Aufgaben sorgfältig und kontrolliere deine Ergebnisse.
+          <div class="print-theory-content">
+            ${theoryHtml}
+          </div>
+          <div style="font-weight: 700; margin: 20px 0 10px 0; font-size: 13pt; border-bottom: 1px solid #000000; padding-bottom: 4px;">
+            ✍️ Übungen:
           </div>
           <div class="print-exercises-grid">
             ${exHtml}
